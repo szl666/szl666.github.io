@@ -1,18 +1,18 @@
 {
   "name": "Zhilong Song",
   "affiliation": "Hong Kong University of Science and Technology",
-  "citedby": 1297,
+  "citedby": 1300,
   "hindex": 14,
   "i10index": 15,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2026-11-28 16:32:14.100720",
+  "updated": "2026-11-29 16:39:19.671748",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
         "title": "Simple descriptor derived from symbolic regression accelerating the discovery of new perovskite catalysts",
         "citation": ""
       },
-      "num_citations": 499,
+      "num_citations": 500,
       "author_pub_id": "3MkXEhUAAAAJ:blknAaTinKkC"
     },
     "3MkXEhUAAAAJ:NMxIlDl6LWMC": {
@@ -47,6 +47,14 @@
       "num_citations": 85,
       "author_pub_id": "3MkXEhUAAAAJ:M3NEmzRMIkIC"
     },
+    "3MkXEhUAAAAJ:vRqMK49ujn8C": {
+      "bib": {
+        "title": "Inverse design with deep generative models: next step in materials discovery",
+        "citation": ""
+      },
+      "num_citations": 76,
+      "author_pub_id": "3MkXEhUAAAAJ:vRqMK49ujn8C"
+    },
     "3MkXEhUAAAAJ:qjMakFHDy7sC": {
       "bib": {
         "title": "Achieving high-quality Sn–Pb perovskite films on complementary metal-oxide-semiconductor-compatible metal/silicon substrates for efficient imaging array",
@@ -54,14 +62,6 @@
       },
       "num_citations": 76,
       "author_pub_id": "3MkXEhUAAAAJ:qjMakFHDy7sC"
-    },
-    "3MkXEhUAAAAJ:vRqMK49ujn8C": {
-      "bib": {
-        "title": "Inverse design with deep generative models: next step in materials discovery",
-        "citation": ""
-      },
-      "num_citations": 74,
-      "author_pub_id": "3MkXEhUAAAAJ:vRqMK49ujn8C"
     },
     "3MkXEhUAAAAJ:9vf0nzSNQJEC": {
       "bib": {
