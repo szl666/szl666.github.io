@@ -1,11 +1,11 @@
 {
   "name": "Zhilong Song",
   "affiliation": "Hong Kong University of Science and Technology",
-  "citedby": 1300,
+  "citedby": 1302,
   "hindex": 14,
   "i10index": 15,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2026-11-29 16:39:19.671748",
+  "updated": "2026-11-30 20:42:29.941078",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
@@ -28,7 +28,7 @@
         "title": "Inverse design of promising electrocatalysts for CO2 reduction via generative models and bird swarm algorithm",
         "citation": ""
       },
-      "num_citations": 106,
+      "num_citations": 107,
       "author_pub_id": "3MkXEhUAAAAJ:86PQX7AUzd4C"
     },
     "3MkXEhUAAAAJ:OcBU2YAGkTUC": {
@@ -47,6 +47,14 @@
       "num_citations": 85,
       "author_pub_id": "3MkXEhUAAAAJ:M3NEmzRMIkIC"
     },
+    "3MkXEhUAAAAJ:qjMakFHDy7sC": {
+      "bib": {
+        "title": "Achieving high-quality Sn–Pb perovskite films on complementary metal-oxide-semiconductor-compatible metal/silicon substrates for efficient imaging array",
+        "citation": ""
+      },
+      "num_citations": 77,
+      "author_pub_id": "3MkXEhUAAAAJ:qjMakFHDy7sC"
+    },
     "3MkXEhUAAAAJ:vRqMK49ujn8C": {
       "bib": {
         "title": "Inverse design with deep generative models: next step in materials discovery",
@@ -54,14 +62,6 @@
       },
       "num_citations": 76,
       "author_pub_id": "3MkXEhUAAAAJ:vRqMK49ujn8C"
-    },
-    "3MkXEhUAAAAJ:qjMakFHDy7sC": {
-      "bib": {
-        "title": "Achieving high-quality Sn–Pb perovskite films on complementary metal-oxide-semiconductor-compatible metal/silicon substrates for efficient imaging array",
-        "citation": ""
-      },
-      "num_citations": 76,
-      "author_pub_id": "3MkXEhUAAAAJ:qjMakFHDy7sC"
     },
     "3MkXEhUAAAAJ:9vf0nzSNQJEC": {
       "bib": {
