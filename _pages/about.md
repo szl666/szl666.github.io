@@ -37,8 +37,8 @@ My interdisciplinary work has led to the development of several innovative frame
 - *2008.09 - 2011.06*, Middle School, Suzhou Zhenhua Middle School, Suzhou
 
 # 💬 Talks
-- *2026.11*, Invited Talk at the 10th International Forum on Materials Genome Engineering (ForMGE), Jinan, China — *Autonomous inverse materials design and theory discovery*
-- *2026.10*, Invited Talk at the 4th International Conference on New Materials for Environment and Energy (NMEE2026), Wuhan, China — *Autonomous inverse materials design and theory discovery*
+- *2026.11*, Invited Talk at the 10th International Forum on Materials Genome Engineering (ForMGE), Jinan, China — *Autonomous inverse materials design and scientific theory discovery*
+- *2026.10*, Invited Talk at the 4th International Conference on New Materials for Environment and Energy (NMEE2026), Wuhan, China — *Autonomous inverse materials design and scientific theory discovery*
 - *2026.07*, Invited Talk at the Chinese Materials Conference 2026, Wuhan, China — *CatDT: Autonomous heterogeneous catalyst discovery with a self-evolving multi-agent digital twin* [[Photo]](images/cmc-2026.jpg)
 - *2026.04*, Invited Talk at the 1st China "AI + Advanced Materials" Conference, Nansha, Guangzhou, China — *Inverse design and synthesizability prediction of novel stable material structures* [[Photo]](images/ai-new-materials-2026.jpg)
 - *2025.03*, Oral Presentation at the American Chemical Society Spring 2025 Meeting, San Diego, USA [[Photo]](images/7b46b29e4ff6e14fd8ecad309b504d2a.jpg) [[Abstract]](https://acs.digitellinc.com/live/34/session/551145)

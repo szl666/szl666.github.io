@@ -71,13 +71,13 @@ const USER_CONFIG = {
       date:     "2026.11",
       title:    "Invited Talk at the 10th International Forum on Materials Genome Engineering (ForMGE)",
       location: "Jinan, China",
-      topic:    "Autonomous inverse materials design and theory discovery",
+      topic:    "Autonomous inverse materials design and scientific theory discovery",
     },
     {
       date:     "2026.10",
       title:    "Invited Talk at the 4th International Conference on New Materials for Environment and Energy (NMEE2026)",
       location: "Wuhan, China",
-      topic:    "Autonomous inverse materials design and theory discovery",
+      topic:    "Autonomous inverse materials design and scientific theory discovery",
     },
     {
       date:     "2026.07",
