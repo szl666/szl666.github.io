@@ -34,12 +34,49 @@ function applyStaticStrings() {
     updateThemeLabel();
 }
 
+// ── Small helpers ────────────────────────────────────────────────────────────
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+    ));
+}
+
+function formatCount(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n.toLocaleString('en-US') : value;
+}
+
+// Marks a link that leaves the site.
+const ARROW_ICON = `<svg class="link-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg>`;
+
+const PROFILE_LABELS = {
+    scholar: 'Google Scholar',
+    github: 'GitHub',
+    researchgate: 'ResearchGate',
+    orcid: 'ORCID',
+    steam: 'Steam',
+};
+
+function profileEntries(cfg) {
+    return Object.entries(cfg.links || {})
+        .filter(([, url]) => url)
+        .map(([key, url]) => ({ url, label: PROFILE_LABELS[key] || key }));
+}
+
 // ── Theme Toggle ─────────────────────────────────────────────────────────────
 const themeToggle = document.getElementById('themeToggle');
 const html = document.documentElement;
 
-const savedTheme = localStorage.getItem('theme') || 'light';
-html.setAttribute('data-theme', savedTheme);
+// The browser's own chrome follows the page ground.
+const THEME_COLORS = { light: '#f7f6f2', dark: '#131416' };
+
+function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEME_COLORS[theme] || THEME_COLORS.light);
+}
+
+applyTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
 updateThemeLabel();
 
 function updateThemeLabel() {
@@ -51,86 +88,93 @@ function updateThemeLabel() {
 
 if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.classList.add('theme-transitioning');
-        html.setAttribute('data-theme', next);
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.classList.add('theme-transitioning');
+        applyTheme(next);
         localStorage.setItem('theme', next);
         updateThemeLabel();
-        setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 500);
+        setTimeout(() => html.classList.remove('theme-transitioning'), 320);
     });
 }
 
-// ── Mobile Menu Toggle ───────────────────────────────────────────────────────
+// ── Mobile Menu ──────────────────────────────────────────────────────────────
 const mobileMenuToggle = document.getElementById('mobileMenuToggle');
 const navLinks = document.querySelector('.nav-links');
+
+function setMenuOpen(open) {
+    if (!mobileMenuToggle || !navLinks) return;
+    navLinks.classList.toggle('open', open);
+    mobileMenuToggle.setAttribute('aria-expanded', String(open));
+}
+
 if (mobileMenuToggle && navLinks) {
     mobileMenuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('open');
+        setMenuOpen(!navLinks.classList.contains('open'));
     });
-    // Close menu when a link is clicked
     navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-        });
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+            setMenuOpen(false);
+            mobileMenuToggle.focus();
+        }
+    });
+    document.addEventListener('click', e => {
+        if (navLinks.classList.contains('open') && !e.target.closest('.navbar')) setMenuOpen(false);
     });
 }
 
-// ── Smooth Scroll ────────────────────────────────────────────────────────────
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href === '#') { e.preventDefault(); return; }
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) {
-            target.scrollIntoView({ behavior: 'smooth' });
-        }
-    });
-});
-
-// ── Back to Top ──────────────────────────────────────────────────────────────
+// ── Scroll State ─────────────────────────────────────────────────────────────
+// The back-to-top button, the bar's cast shadow, and which section the nav
+// marks as current.
 const backToTop = document.getElementById('backToTop');
-if (backToTop) {
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 400) {
-            backToTop.classList.add('visible');
-        } else {
-            backToTop.classList.remove('visible');
-        }
-    });
-    backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-}
-
-// ── Navbar Scroll Effect ─────────────────────────────────────────────────────
 const navbar = document.querySelector('.navbar');
-if (navbar) {
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 100) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
+
+const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')]
+    .map(link => ({ link, section: document.getElementById(link.getAttribute('href').slice(1)) }))
+    .filter(entry => entry.section);
+
+function updateCurrentSection() {
+    if (!sectionLinks.length) return;
+    // Current is the last section whose top has passed a line a third of the
+    // way down the viewport; at the very end of the page, it is the last one.
+    const line = window.innerHeight * 0.33;
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let current = sectionLinks[0];
+    for (const entry of sectionLinks) {
+        if (entry.section.getBoundingClientRect().top <= line) current = entry;
+    }
+    if (atEnd) current = sectionLinks[sectionLinks.length - 1];
+    sectionLinks.forEach(entry => {
+        if (entry === current) entry.link.setAttribute('aria-current', 'location');
+        else entry.link.removeAttribute('aria-current');
     });
 }
 
-// ── Scroll Animations ────────────────────────────────────────────────────────
-let scrollObserver = null;
+let scrollFrame = 0;
 
-function initScrollAnimations() {
-    if (scrollObserver) scrollObserver.disconnect();
+function updateScrollState() {
+    scrollFrame = 0;
+    const y = window.scrollY;
+    if (backToTop) backToTop.classList.toggle('visible', y > 400);
+    if (navbar) navbar.classList.toggle('scrolled', y > 24);
+    updateCurrentSection();
+}
 
-    scrollObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.1 });
+function requestScrollUpdate() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollState);
+}
 
-    document.querySelectorAll('.scroll-animate').forEach(el => scrollObserver.observe(el));
+window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+window.addEventListener('resize', requestScrollUpdate, { passive: true });
+updateScrollState();
+
+if (backToTop) {
+    backToTop.addEventListener('click', () => {
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
 }
 
 // ── Config Population ────────────────────────────────────────────────────────
@@ -151,13 +195,13 @@ function renderAll() {
     populateHobbies(cfg);
     populateContact(cfg);
     applyScholarStats();
-    initScrollAnimations();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     if (typeof USER_CONFIG === 'undefined') return;
 
     renderAll();
+    updateScrollState();
     fetchScholarStats(USER_CONFIG);
 
     const langToggle = document.getElementById('langToggle');
@@ -166,15 +210,29 @@ document.addEventListener('DOMContentLoaded', () => {
             currentLang = currentLang === 'zh' ? 'en' : 'zh';
             localStorage.setItem(LANG_KEY, currentLang);
             renderAll();
+            updateScrollState();
         });
     }
 });
+
+// "Zhilong Song (宋志龙)": the name in the other script is set small beside
+// the main one rather than in brackets.
+function renderName(el, name) {
+    const match = String(name).match(/^(.*?)\s*[(（](.+?)[)）]\s*$/);
+    if (match) {
+        el.innerHTML = `${escapeHtml(match[1])} <span class="hero-name-alt">${escapeHtml(match[2])}</span>`;
+    } else {
+        el.textContent = name;
+    }
+}
 
 function populateSimpleFields(cfg) {
     document.querySelectorAll('[data-config]').forEach(el => {
         const key = el.dataset.config;
         if (key === 'role_university') {
             el.textContent = t('roleUniversity')(cfg.role, cfg.university);
+        } else if (key === 'name' && cfg.name) {
+            renderName(el, cfg.name);
         } else if (cfg[key] !== undefined) {
             el.textContent = cfg[key];
         }
@@ -183,7 +241,7 @@ function populateSimpleFields(cfg) {
     if (cfg.photo) {
         const av = document.querySelector('.image-placeholder, .hero-photo');
         if (av) {
-            av.innerHTML = `<img src="${cfg.photo}" alt="${cfg.name}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;
+            av.innerHTML = `<img src="${cfg.photo}" alt="${escapeHtml(cfg.name)}" width="512" height="512" decoding="async">`;
         }
     }
 }
@@ -207,8 +265,8 @@ function populateHeroStats(cfg) {
                      (p.coAuthor?.length || 0) + (p.conference?.length || 0);
     el.innerHTML = cfg.stats.map(s => `
         <div class="stat">
-            <span class="stat-number" ${s.id ? `id="${s.id}"` : ''}>${s.id === 'stat-pubs' && pubCount ? pubCount : s.value}</span>
-            <span class="stat-label">${s.label}</span>
+            <dt class="stat-label">${s.label}</dt>
+            <dd class="stat-number" ${s.id ? `id="${s.id}"` : ''}>${s.id === 'stat-pubs' && pubCount ? pubCount : s.value}</dd>
         </div>
     `).join('');
 }
@@ -216,21 +274,8 @@ function populateHeroStats(cfg) {
 function populateHeroLinks(cfg) {
     const el = document.getElementById('hero-links');
     if (!el || !cfg.links) return;
-
-    const iconMap = {
-        scholar: `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>`,
-        github: `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>`,
-        researchgate: `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19.586 0c-1.005 0-2.003.658-2.003 2.32 0 1.406.756 2.06 1.632 2.258v.046c-.876.198-1.252.872-1.252 1.69 0 1.544 1.085 2.186 2.175 2.186.324 0 .63-.044.887-.132v.044c-.257.088-.414.374-.414.704 0 .484.347.792.905.792h.456c1.047 0 1.852.572 1.852 1.474 0 1.034-1.05 1.618-2.85 1.618-1.584 0-2.574-.484-2.574-1.386 0-.616.396-1.012 1.012-1.232v-.044c-.396-.132-.66-.528-.66-1.012 0-.572.352-.968.88-1.1v-.044c-.748-.264-1.232-.924-1.232-1.804 0-1.364.968-2.32 2.387-2.32.352 0 .66.044.924.132h2.222V2.54h-1.408c.044-.22.066-.44.066-.66C22.79.658 21.793 0 20.788 0h-1.202zm-7.586 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 2c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4zM4 8c-2.21 0-4 1.79-4 4s1.79 4 4 4v-2c-1.1 0-2-.9-2-2s.9-2 2-2V8z"/></svg>`,
-        orcid: `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.05-2.381 4.05-3.722 0-2.016-1.397-3.722-3.928-3.722h-2.419z"/></svg>`,
-        steam: `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M11.979 0C5.678 0 .511 4.86.022 10.959l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.86a4.495 4.495 0 0 1 4.493-4.494 4.495 4.495 0 0 1 4.493 4.494 4.495 4.495 0 0 1-4.493 4.494h-.104l-4.078 2.907c0 .053.003.107.003.16a3.392 3.392 0 0 1-3.392 3.392 3.394 3.394 0 0 1-3.26-2.462L.718 14.085C1.926 19.955 7.168 24.42 13.442 24.42c7.476 0 13.537-6.061 13.537-13.537C26.979 3.407 20.917-.58 13.442-.58c-.492 0-.979.02-1.463.058V0z"/></svg>`,
-    };
-
-    const linkEntries = Object.entries(cfg.links).filter(([, v]) => v);
-    el.innerHTML = linkEntries.map(([key, url]) => `
-        <a href="${url}" target="_blank" rel="noopener noreferrer" class="hero-link-item" title="${key}">
-            ${iconMap[key] || ''}
-            <span>${key.charAt(0).toUpperCase() + key.slice(1)}</span>
-        </a>
+    el.innerHTML = profileEntries(cfg).map(({ url, label }) => `
+        <li><a href="${url}" target="_blank" rel="noopener noreferrer" class="hero-link-item"><span>${label}</span>${ARROW_ICON}</a></li>
     `).join('');
 }
 
@@ -238,14 +283,11 @@ function populateHonors(cfg) {
     const el = document.getElementById('cfg-honors');
     if (!el || !cfg.honors) return;
     el.innerHTML = cfg.honors.map(h => `
-        <div class="honor-item scroll-animate">
+        <div class="honor-item">
             <span class="honor-date">${h.date}</span>
             <div class="honor-content">
-                <span class="honor-badge">${t('awardBadge')}</span>
-                <div>
-                    <div class="honor-title">${h.title}</div>
-                    <div class="honor-detail">${h.detail}</div>
-                </div>
+                <h3 class="honor-title">${h.url ? `<a href="${h.url}" target="_blank" rel="noopener">${h.title}</a>` : h.title}</h3>
+                ${h.detail ? `<p class="honor-detail">${h.detail}</p>` : ''}
             </div>
         </div>
     `).join('');
@@ -263,10 +305,10 @@ function populatePublications(cfg) {
     if (summary) {
         summary.innerHTML = `
             <p class="pub-summary-text">
-                ${t('pubTotal')(totalCount)} |
-                <a href="https://scholar.google.com/citations?user=${cfg.scholarId}&hl" target="_blank" rel="noopener">${t('scholarProfile')}</a> |
-                ${t('citationsLabel')}: <strong><span id="pub-citations">---</span></strong> |
-                ${t('hIndexLabel')}: <strong><span id="pub-hindex">---</span></strong>
+                <span>${t('pubTotal')(totalCount)}</span>
+                <span>${t('citationsLabel')} <strong id="pub-citations">---</strong></span>
+                <span>${t('hIndexLabel')} <strong id="pub-hindex">---</strong></span>
+                <a href="https://scholar.google.com/citations?user=${cfg.scholarId}&hl" target="_blank" rel="noopener">${t('scholarProfile')}</a>
             </p>
         `;
     }
@@ -274,18 +316,16 @@ function populatePublications(cfg) {
     function renderGroup(title, papers, count) {
         if (!papers || papers.length === 0) return '';
         return `
-            <div class="pub-group scroll-animate">
-                <h3 class="pub-group-title">${title} (${count})</h3>
-                <div class="publications-list">
+            <div class="pub-group">
+                <h3 class="subhead pub-group-title">${title}<span class="subhead-note">${count}</span></h3>
+                <ol class="publications-list">
                     ${papers.map(p => `
-                        <article class="pub-card" data-year="${p.year}">
-                            <div class="pub-num">${p.num}.</div>
-                            <div class="pub-content">
-                                <p class="pub-text">${p.text} <a href="${p.url}" target="_blank" rel="noopener"><strong><em>${p.venue}</em></strong>, ${p.venueDetail}</a>.${p.note ? ` <span class="pub-note">(${p.note})</span>` : ''}</p>
-                            </div>
-                        </article>
+                        <li class="pub-card" data-year="${p.year}">
+                            <span class="pub-num">${p.num}</span>
+                            <p class="pub-text">${p.text} <a href="${p.url}" target="_blank" rel="noopener"><strong><em>${p.venue}</em></strong>, ${p.venueDetail}</a>.${p.note ? ` <span class="pub-note">(${p.note})</span>` : ''}</p>
+                        </li>
                     `).join('')}
-                </div>
+                </ol>
             </div>
         `;
     }
@@ -304,43 +344,44 @@ function populateKeyResearch(cfg) {
     const el = document.getElementById('cfg-key-research');
     if (!el || !cfg.keyResearch) return;
     el.innerHTML = cfg.keyResearch.map(r => `
-        <div class="research-card scroll-animate">
-            <div class="research-card-image">
-                <div class="research-badge">${r.badge}</div>
-                <img src="${r.image}" alt="${r.title}" loading="lazy">
-            </div>
+        <article class="research-card">
+            <a class="research-figure" href="${r.image}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${t('figureLink')}: ${r.title}`)}">
+                <img src="${r.image}" alt="" loading="lazy" decoding="async">
+            </a>
             <div class="research-card-body">
                 <h3 class="research-title"><a href="${r.url}" target="_blank" rel="noopener">${r.title}</a></h3>
                 <p class="research-authors">${r.authors}</p>
+                <p class="research-venue">${r.badge}</p>
                 <details class="research-abstract">
                     <summary>${t('abstract')}</summary>
                     <p>${r.abstract}</p>
                 </details>
             </div>
-        </div>
+        </article>
     `).join('');
 }
 
 function populateTalks(cfg) {
     const el = document.getElementById('cfg-talks');
     if (!el || !cfg.talks) return;
-    el.innerHTML = cfg.talks.map(talk => `
-        <div class="talk-item scroll-animate">
-            <div class="talk-photo">
-                <img src="${talk.photo}" alt="${talk.title}" loading="lazy">
-            </div>
+    el.innerHTML = cfg.talks.map(talk => {
+        // A talk may have a photo, an abstract page, both or neither.
+        const links = [
+            talk.photo ? `<a href="${talk.photo}" target="_blank" rel="noopener">${t('talkPhotoLink')}</a>` : '',
+            talk.abstract ? `<a href="${talk.abstract}" target="_blank" rel="noopener">${t('talkAbstractLink')}</a>` : '',
+        ].join('');
+        return `
+        <article class="talk-item">
+            <span class="talk-date">${talk.date}</span>
             <div class="talk-info">
-                <span class="talk-date">${talk.date}</span>
                 <h3 class="talk-title">${talk.title}</h3>
                 <p class="talk-location">${talk.location}</p>
                 ${talk.topic ? `<p class="talk-topic">${talk.topic}</p>` : ''}
-                <div class="talk-links">
-                    <a href="${talk.photo}" target="_blank" class="pub-link">${t('talkPhotoLink')}</a>
-                    ${talk.abstract ? `<a href="${talk.abstract}" target="_blank" class="pub-link">${t('talkAbstractLink')}</a>` : ''}
-                </div>
+                ${links ? `<p class="talk-links">${links}</p>` : ''}
             </div>
-        </div>
-    `).join('');
+        </article>
+    `;
+    }).join('');
 }
 
 function populateExperience(cfg) {
@@ -348,49 +389,35 @@ function populateExperience(cfg) {
     if (!el) return;
     const edu = cfg.education || [];
     const exp = cfg.experience || [];
-    let content = '';
 
-    if (exp.length) {
-        content += `<div class="exp-column"><div class="exp-category"><h3>${t('workExperience')}</h3></div>${exp.map(e => `
-            <div class="exp-item scroll-animate">
-                <div class="exp-period">${e.period}</div>
-                <div class="exp-details">
-                    <h4 class="exp-title">${e.role}</h4>
+    const column = (title, items, heading) => !items.length ? '' : `
+        <div class="exp-column">
+            <h3 class="subhead">${title}</h3>
+            ${items.map(e => `
+                <div class="exp-item">
+                    <p class="exp-period">${e.period}</p>
+                    <h4 class="exp-title">${e[heading]}</h4>
                     <p class="exp-org">${e.institution}</p>
                 </div>
-            </div>
-        `).join('')}</div>`;
-    }
+            `).join('')}
+        </div>
+    `;
 
-    if (edu.length) {
-        content += `<div class="exp-column"><div class="exp-category"><h3>${t('education')}</h3></div>${edu.map(e => `
-            <div class="exp-item scroll-animate">
-                <div class="exp-period">${e.period}</div>
-                <div class="exp-details">
-                    <h4 class="exp-title">${e.degree}</h4>
-                    <p class="exp-org">${e.institution}</p>
-                </div>
-            </div>
-        `).join('')}</div>`;
-    }
-
-    el.innerHTML = content;
+    el.innerHTML = column(t('workExperience'), exp, 'role') + column(t('education'), edu, 'degree');
 }
 
 function populateExpertise(cfg) {
     const el = document.getElementById('cfg-expertise');
     if (!el || !cfg.expertise) return;
     el.innerHTML = cfg.expertise.map(cat => `
-        <div class="expertise-category scroll-animate">
-            <h3 class="expertise-cat-title">${cat.category}</h3>
-            <div class="expertise-items">
-                ${cat.items.map(item => `
-                    <div class="expertise-item">
-                        <h4 class="expertise-label">${item.label}</h4>
-                        <p class="expertise-desc">${item.desc}</p>
-                    </div>
-                `).join('')}
-            </div>
+        <div class="expertise-category">
+            <h3 class="subhead">${cat.category}</h3>
+            ${cat.items.map(item => `
+                <div class="expertise-item">
+                    <h4 class="expertise-label">${item.label}</h4>
+                    <p class="expertise-desc">${item.desc}</p>
+                </div>
+            `).join('')}
         </div>
     `).join('');
 }
@@ -398,19 +425,11 @@ function populateExpertise(cfg) {
 function populateHobbies(cfg) {
     const el = document.getElementById('cfg-hobbies');
     if (!el || !cfg.hobbies) return;
-
-    const iconMap = {
-        car: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><path d="M5 17h2m10 0h2M3 11l2-6h14l2 6M3 11v6h18v-6M3 11h18"/><circle cx="7" cy="17" r="1"/><circle cx="17" cy="17" r="1"/></svg>`,
-        cue: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`,
-        badminton: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><path d="M12 2L4 7l8 5 8-5-8-5zM12 12v10M8 9.5v7M16 9.5v7"/></svg>`,
-    };
-
     el.innerHTML = cfg.hobbies.map(h => `
-        <div class="hobby-card scroll-animate">
-            <div class="hobby-icon">${iconMap[h.icon] || ''}</div>
-            <h3 class="hobby-name">${h.name}</h3>
-            <div class="hobby-desc">${h.description}</div>
-        </div>
+        <article class="hobby-card">
+            <h3 class="subhead hobby-name">${h.name}</h3>
+            <div class="hobby-desc">${h.description.replace(/<br\s*\/?>\s*<br\s*\/?>/gi, '<span class="para-break"></span>')}</div>
+        </article>
     `).join('');
 }
 
@@ -418,32 +437,33 @@ function populateContact(cfg) {
     const el = document.getElementById('contact-links');
     if (!el) return;
 
-    const emailSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`;
+    const emails = cfg.emails || [];
+    const profiles = profileEntries(cfg);
+    let groups = '';
 
-    let links = '';
-    if (cfg.emails) {
-        links += cfg.emails.map(em => `
-            <a href="mailto:${em}" class="contact-item">${emailSvg}<span>${em}</span></a>
-        `).join('');
+    if (emails.length) {
+        groups += `
+            <div class="contact-group">
+                <h3 class="subhead">${t('contactEmail')}</h3>
+                <ul class="contact-list">
+                    ${emails.map(em => `<li><a href="mailto:${em}" class="contact-item"><span>${em}</span></a></li>`).join('')}
+                </ul>
+            </div>
+        `;
     }
 
-    const linkIcons = {
-        scholar: 'Google Scholar',
-        github: 'GitHub',
-        researchgate: 'ResearchGate',
-        orcid: 'ORCID',
-        steam: 'Steam',
-    };
-
-    if (cfg.links) {
-        Object.entries(cfg.links).forEach(([key, url]) => {
-            if (!url) return;
-            const linkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
-            links += `<a href="${url}" target="_blank" rel="noopener noreferrer" class="contact-item">${linkSvg}<span>${linkIcons[key] || key}</span></a>`;
-        });
+    if (profiles.length) {
+        groups += `
+            <div class="contact-group">
+                <h3 class="subhead">${t('contactProfiles')}</h3>
+                <ul class="contact-list">
+                    ${profiles.map(({ url, label }) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer" class="contact-item"><span>${label}</span>${ARROW_ICON}</a></li>`).join('')}
+                </ul>
+            </div>
+        `;
     }
 
-    el.innerHTML = links;
+    el.innerHTML = groups;
 }
 
 // ── Google Scholar Stats ─────────────────────────────────────────────────────
@@ -453,7 +473,8 @@ let scholarStats = null;
 
 function applyScholarStats() {
     if (!scholarStats) return;
-    const { citations, hIndex } = scholarStats;
+    const citations = formatCount(scholarStats.citations);
+    const hIndex = scholarStats.hIndex;
 
     // Hero stats
     const citEl = document.getElementById('stat-citations');
@@ -489,7 +510,7 @@ function fetchScholarStats(cfg) {
             };
             applyScholarStats();
         })
-        .catch(err => {
+        .catch(() => {
             // Silently fail - static fallback values remain
         });
 }

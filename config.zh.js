@@ -11,18 +11,33 @@ const USER_CONFIG_ZH = {
 
   bio: `我的研究处在<strong class="highlight">人工智能</strong>与<strong class="highlight">材料科学</strong>的交叉前沿。这一领域的核心挑战，在于跳出已知结构的范围，创造出全新且性能优异的材料。为此，我发展用于新型稳定材料结构逆向设计的生成模型，构建引导生成模型在广阔性质空间中定向搜索的优化框架，开发能够自主模拟真实工况下催化剂、并判断预测结构能否被合成的多智能体系统，以及揭示材料性能微观机理的可解释机器学习方法。`,
 
-  bioExtra: `这些工作已形成 23 篇论文，h 因子为 <strong id="h_index_intro" class="highlight">13</strong>，累计<strong id="total_citations_bio" class="highlight">引用</strong>。其中 10 篇为第一作者，包括 <strong class="highlight">3 篇 Nature Communications</strong>、<strong class="highlight">1 篇 Materials Horizons</strong>、<strong class="highlight">1 篇 Advanced Functional Materials</strong> 和 <strong class="highlight">1 篇 The Journal of Physical Chemistry Letters</strong>，另有 4 篇第一作者预印本正在审稿中。`,
+  bioExtra: `这些工作已形成 24 篇论文，h 因子为 <strong id="h_index_intro" class="highlight">14</strong>，累计<strong id="total_citations_bio" class="highlight">引用</strong>。其中 11 篇为第一作者，包括 <strong class="highlight">3 篇 Nature Communications</strong>、<strong class="highlight">1 篇 Science Bulletin</strong>、<strong class="highlight">1 篇 Materials Horizons</strong>、<strong class="highlight">1 篇 Advanced Functional Materials</strong> 和 <strong class="highlight">1 篇 The Journal of Physical Chemistry Letters</strong>，另有 4 篇第一作者预印本。`,
 
-  bioExtra2: `这些研究构成了一套彼此衔接的框架：<strong><a href="https://arxiv.org/abs/2606.05050">CatDT</a></strong> 仅凭一个体相晶体和一句话描述，即可构建可自我演化、感知工况的催化剂数字孪生；<strong><a href="https://arxiv.org/abs/2507.19307">SCGEN</a></strong> 生成兼具本征稳定性、新颖性与精确可控性的晶体结构；<strong><a href="https://www.nature.com/articles/s41467-024-55613-z">MAGECS</a></strong> 引导生成模型在全局化学空间中高效搜索具备目标性质的材料；<strong><a href="https://www.nature.com/articles/s41467-025-61778-y">CSLLM</a></strong> 预测任意晶体结构的可合成性并推荐合成路线；<strong><a href="https://arxiv.org/abs/2503.06512">FormulaAgent</a></strong> 从数据与领域知识中提炼可解释的科学公式；<strong><a href="https://arxiv.org/abs/2609.01209">PRIS</a></strong> 用 8 条一行式、可对应机制的合理性定律，在昂贵计算开始之前就说明一个候选晶体为何不合理。它们串联起从结构生成、性质优化、可合成性评估、催化过程模拟到机理理解的完整链条，为更高效的计算材料发现提供了一条可行路径。`,
+  bioExtra2: `这些研究构成了一套彼此衔接的框架：<strong><a href="https://arxiv.org/abs/2610.32678">MateriaViva</a></strong> 将 55 个数据库整合为 1460 万个互不重复的晶体，并为每个结构补全 140 种性质，用来衡量正向筛选还有多少潜力未被发掘、逆向设计出的结构究竟有多新；<strong><a href="https://arxiv.org/abs/2507.19307">SCGEN</a></strong> 生成兼具本征稳定性、新颖性与精确可控性的晶体结构；<strong><a href="https://www.nature.com/articles/s41467-024-55613-z">MAGECS</a></strong> 引导生成模型在全局化学空间中高效搜索具备目标性质的材料；<strong><a href="https://arxiv.org/abs/2609.01209">PRIS</a></strong> 用 8 条一行式、可对应机制的合理性定律，在昂贵计算开始之前就说明一个候选晶体为何不合理；<strong><a href="https://www.nature.com/articles/s41467-025-61778-y">CSLLM</a></strong> 预测任意晶体结构的可合成性并推荐合成路线；<strong><a href="https://arxiv.org/abs/2606.05050">CatDT</a></strong> 仅凭一个体相晶体和一句话描述，即可构建可自我演化、感知工况的催化剂数字孪生；<strong><a href="https://arxiv.org/abs/2503.06512">FormulaAgent</a></strong> 从数据与领域知识中提炼可解释的科学公式。它们串联起从已知晶体的统一数据、结构生成、性质优化、合理性与可合成性评估、催化过程模拟到机理理解的完整链条，为更高效的计算材料发现提供了一条可行路径。`,
 
   stats: [
-    { value: "23",  label: "论文",   id: "stat-pubs" },
+    { value: "24",  label: "论文",   id: "stat-pubs" },
     { value: "---", label: "引用",   id: "stat-citations" },
     { value: "---", label: "h 因子", id: "stat-hindex" },
   ],
 
   // ── 荣誉与奖励 ────────────────────────────────────────────────────────────
   honors: [
+    {
+      date: "2026",
+      title: "中国化学会理论化学优秀博士奖",
+    },
+    {
+      date: "2026.10",
+      title: "2026 书生国智科探挑战赛 物质科学赛道第一名",
+      detail: "赛题为偶联反应条件优化；上海人工智能实验室与壁仞科技主办",
+      url: "https://ai4scompetition.intern-ai.org.cn/detail/material_science?tab=final",
+    },
+    {
+      date: "2026.04",
+      title: "<em>Computational Materials Science</em> 最佳口头报告奖",
+      detail: "首届中国“AI+新材料”大会第一分会“AI for Intelligent Materials Design”；由 Elsevier 旗下同名期刊颁发",
+    },
     {
       date: "2020.01",
       title: '第十六届中国研究生数学建模竞赛（“华为杯”）一等奖',
@@ -33,18 +48,23 @@ const USER_CONFIG_ZH = {
   // ── 学术报告 ──────────────────────────────────────────────────────────────
   talks: [
     {
-      date:     "2024.06",
-      title:    "中国化学会第 34 届学术年会 口头报告",
-      location: "中国广州",
-      photo:    "images/f9be59b9d29bae9d60bbb2e4a898867b.jpg",
-      abstract: "https://www.chemsoc.org.cn/meeting/34th/home/viewpaper.php?id=102458",
+      date:     "2026.11",
+      title:    "第十届材料基因工程国际论坛 邀请报告",
+      location: "中国济南",
+      topic:    "自主材料逆向设计与理论发现",
     },
     {
-      date:     "2025.03",
-      title:    "美国化学会 2025 年春季会议 口头报告",
-      location: "美国圣迭戈",
-      photo:    "images/7b46b29e4ff6e14fd8ecad309b504d2a.jpg",
-      abstract: "https://acs.digitellinc.com/live/34/session/551145",
+      date:     "2026.10",
+      title:    "第四届环境与能源新材料国际学术会议（NMEE2026）邀请报告",
+      location: "中国武汉",
+      topic:    "自主材料逆向设计与理论发现",
+    },
+    {
+      date:     "2026.07",
+      title:    "中国材料大会 2026 邀请报告",
+      location: "中国武汉",
+      topic:    "CatDT：基于自演化多智能体数字孪生的自主多相催化剂发现",
+      photo:    "images/cmc-2026.jpg",
     },
     {
       date:     "2026.04",
@@ -54,11 +74,18 @@ const USER_CONFIG_ZH = {
       photo:    "images/ai-new-materials-2026.jpg",
     },
     {
-      date:     "2026.07",
-      title:    "中国材料大会 2026 邀请报告",
-      location: "中国武汉",
-      topic:    "CatDT：基于自演化多智能体数字孪生的自主多相催化剂发现",
-      photo:    "images/cmc-2026.jpg",
+      date:     "2025.03",
+      title:    "美国化学会 2025 年春季会议 口头报告",
+      location: "美国圣迭戈",
+      photo:    "images/7b46b29e4ff6e14fd8ecad309b504d2a.jpg",
+      abstract: "https://acs.digitellinc.com/live/34/session/551145",
+    },
+    {
+      date:     "2024.06",
+      title:    "中国化学会第 34 届学术年会 口头报告",
+      location: "中国广州",
+      photo:    "images/f9be59b9d29bae9d60bbb2e4a898867b.jpg",
+      abstract: "https://www.chemsoc.org.cn/meeting/34th/home/viewpaper.php?id=102458",
     },
   ],
 
@@ -82,6 +109,14 @@ const USER_CONFIG_ZH = {
   // ── 代表性研究工作 ────────────────────────────────────────────────────────
   keyResearch: [
     {
+      badge:   "arXiv: 2610.32678",
+      image:   "images/materiaviva.png",
+      title:   "基于 1460 万个结构、140 种性质的综合晶体数据库探究材料设计的极限",
+      url:     "https://arxiv.org/abs/2610.32678",
+      authors: "<strong>宋志龙</strong>、Zijun Pang、程立雪",
+      abstract: "正向筛选与逆向设计共同驱动着材料发现，但由于已知晶体结构及其性质的记录分散在各个数据库中，这两种范式的极限始终未被量化。其结果是，正向筛选未能充分挖掘已知晶体的新功能，而生成式与自主式发现又屡屡把已知物相或其近似变体当作新材料报道。在这项工作中，我们对 55 个数据库中的结构进行匹配，构建了统一数据库 MateriaViva，其中包含 1460 万个互不重复的晶体和超过十亿条性质数据。为了给每个结构补齐缺失的性质（我们称这一任务为“性质补全”），我们发展了等变晶体图 Transformer 网络，它在 9 项基准任务上达到了最优精度，并据此将 140 个性质预测模型应用于整个数据库。这些预测表明正向筛选的潜力被低估了：在已被合成或计算研究过、却缺少目标性质记录的材料中，我们找到了数万个高性能候选。反过来，与 MateriaViva 的比对表明逆向设计的新颖性被高估了：55%–100% 的逆向设计结构并不是新结构。在以体弹模量为设计目标、密度泛函理论（DFT）验证预算相同的条件下，逆向设计得到的达标候选比例更高，而正向筛选能达到更高的体弹模量。MateriaViva 由此为探究两种范式的极限提供了全面的参照，既揭示出已知晶体中尚未被认识的性能，也引导逆向设计走出已报道结构的范围。",
+    },
+    {
       badge:   "arXiv: 2609.01209 · Nat. Comput. Sci. 审稿中",
       image:   "images/pris.png",
       title:   "面向可解释、快速晶体诊断与筛选的结构合理性定律自主发现",
@@ -98,7 +133,7 @@ const USER_CONFIG_ZH = {
       abstract: "理论催化有望大幅加速催化剂的发现，但机器学习的预测结果往往与实验存在偏差，且局限于少数材料体系，根本原因在于缺乏一个忠实、能感知工况的模拟器。我们提出 CatDT（Catalysis Digital Twin），一个可自我演化的多智能体系统，能够为真实工作状态下的催化剂构建自主数字孪生。仅需一个体相晶体和一句自然语言的反应描述，8 个智能体与 27 个工具便可在单张 GPU 上于 5–30 分钟内完成晶面预测、表面重构、路径排序、过渡态搜索与动力学计算。其中两项创新起到决定性作用：UniMech 能够针对任意表面上的任意反应构建并剪枝反应网络，以低于穷举枚举 10³ 倍以上的代价找到主导路径；记忆增强的强化学习回路则实现了能垒计算的自动化，通过从每一次 NEB 的成功与失败中学习，将成功率从 41% 提升到 84%。在 7 个基准体系上，所有预测结果均落在实验值的 0.5–2 倍以内，而实验值本身跨越四个数量级。作为设计引擎使用时，CatDT 提出了可与铂基工业催化剂媲美的非贵金属丙烷脱氢催化剂，其中 Ni@ZrO₂ 覆盖层的模拟丙烯转换频率达 1.63 s⁻¹，选择性接近 100%。CatDT 由此表明，科学计算的可靠性并非来自模型本身的能力，而是来自围绕模型构建的工程化框架：确定性工具、持久化记忆，以及经过验证的自我改进。",
     },
     {
-      badge:   "Nat. Commun. 6, 1, 6530 (2025)",
+      badge:   "Nat. Commun. 16, 1, 6530 (2025)",
       image:   "images/csllm.png",
       title:   "基于大语言模型的三维晶体结构可合成性与前驱体精准预测",
       url:     "https://www.nature.com/articles/s41467-025-61778-y",
@@ -106,7 +141,7 @@ const USER_CONFIG_ZH = {
       abstract: "评估晶体结构的可合成性，是将理论材料转化为实际应用的关键一步。然而，常用于筛选可合成结构的热力学或动力学稳定性，与真实的可合成性之间存在显著差距。为此，我们发展了晶体合成大语言模型框架（CSLLM），利用三个专用大语言模型分别预测任意三维晶体结构的可合成性、可能的合成方法与合适的前驱体。我们构建了包含可合成／不可合成晶体结构的完整数据集，并设计了一种高效的晶体结构文本表示方法用于微调大语言模型。可合成性模型达到了 98.6% 的最高准确率，显著优于基于热力学与动力学稳定性的传统筛选方法，并在复杂度远超训练数据的实验结构上展现出出色的泛化能力。此外，方法模型与前驱体模型在常见二元、三元化合物上的合成方法分类与固相合成前驱体识别准确率均超过 90%。借助 CSLLM，我们成功识别出数万个可合成的理论结构，并用高精度图神经网络模型预测了它们的 23 项关键性质。",
     },
     {
-      badge:   "Nat. Commun. 6, 1, 1053 (2025)",
+      badge:   "Nat. Commun. 16, 1, 1053 (2025)",
       image:   "images/bsa.png",
       title:   "基于生成模型与鸟群算法的 CO₂ 还原电催化剂逆向设计",
       url:     "https://www.nature.com/articles/s41467-024-55613-z",
@@ -122,7 +157,7 @@ const USER_CONFIG_ZH = {
       abstract: "生成式逆向设计正在重塑功能晶体材料的发现方式。然而，现有生成模型难以在同一个训练好的模型中同时兼顾稳定性、新颖性与精确可控性。我们从一个关键的物理认识出发解决这一难题：晶体的多样性主要由其晶体学信息（CI，即组分、空间群与晶格）决定，而一旦 CI 固定，稳定的原子构型就只剩下少数几种。基于这一认识，我们提出了 SCGEN（stable and controllable crystal structure generation），一个包含两个部分的物理约束生成模型：变分自编码器负责采样多样且物理合理的 CI，受对称性与 Wyckoff 位置约束的优化器则借助通用机器学习势寻找稳定的原子位置。在约两百万个结构上的基准测试表明，SCGEN 在保持相当新颖性的同时达到了最优的稳定性，并能以 100% 的成功率满足任意指定的组分、空间群、晶格或它们的联合约束，且无需针对任务重新训练。应用于光催化全解水时，基于 SCGEN 的性质导向优化生成了 20 万个候选结构，并从中筛选出 22 个兼具稳定性、活性与可合成性的光催化剂。通过将 CI 生成与坐标优化解耦，SCGEN 建立了一种物理约束的逆向设计范式，能够按需给出可直接合成的晶体，而非需要事后修补、弛豫或重新训练的结构。",
     },
     {
-      badge:   "arXiv: 2503.06512 · Sci. Bull. 修改中",
+      badge:   "Sci. Bull. 已接收 · arXiv: 2503.06512",
       image:   "images/formulaagent.png",
       title:   "FormulaAgent：面向自主科学公式发现的模型无关自优化智能体",
       url:     "https://arxiv.org/abs/2503.06512",

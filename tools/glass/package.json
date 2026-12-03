@@ -1,0 +1,16 @@
+{
+  "name": "homepage-glass",
+  "private": true,
+  "description": "Builds assets/js/glass.js: Glisse's Liquid Glass pane for the navigation bar and the back-to-top button.",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --target=es2020 --define:process.env.NODE_ENV='\"production\"' --legal-comments=eof --banner:js='/*! glass.js: Glisse (MIT, Kelvin Zhang) + React (MIT, Meta Platforms). Source and build: tools/glass. */' --outfile=../../assets/js/glass.js"
+  },
+  "dependencies": {
+    "glisse": "1.0.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

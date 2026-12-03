@@ -24,7 +24,6 @@ const I18N = {
     navHobbies:      "Hobbies",
     navContact:      "Contact",
 
-    heroGreeting:   "Hello, I'm",
     ctaPublications: "View Publications",
     ctaContact:      "Get in Touch",
 
@@ -43,8 +42,6 @@ const I18N = {
     pageTitleSuffix: "Academic Homepage",
     roleUniversity:  (role, university) => `${role} at ${university}`,
 
-    awardBadge: "Award",
-
     pubTotal:       (n) => `Total: <strong>${n} papers</strong>`,
     scholarProfile: "Google Scholar Profile",
     citationsLabel: "Citations",
@@ -58,8 +55,12 @@ const I18N = {
     firstAuthorCount:   (published, preprints) => `${published} published + ${preprints} preprints`,
 
     abstract:        "Abstract",
+    figureLink:      "View figure",
     talkPhotoLink:   "Photo",
     talkAbstractLink: "Abstract",
+
+    contactEmail:    "Email",
+    contactProfiles: "Profiles",
 
     workExperience: "Work Experience",
     education:      "Education",
@@ -85,7 +86,6 @@ const I18N = {
     navHobbies:      "爱好",
     navContact:      "联系",
 
-    heroGreeting:   "你好，我是",
     ctaPublications: "查看论著",
     ctaContact:      "联系我",
 
@@ -104,8 +104,6 @@ const I18N = {
     pageTitleSuffix: "个人主页",
     roleUniversity:  (role, university) => `${university}${role}`,
 
-    awardBadge: "奖项",
-
     pubTotal:       (n) => `共 <strong>${n} 篇</strong>`,
     scholarProfile: "Google Scholar 主页",
     citationsLabel: "引用",
@@ -119,8 +117,12 @@ const I18N = {
     firstAuthorCount:   (published, preprints) => `${published} 篇已发表 + ${preprints} 篇预印本`,
 
     abstract:        "摘要",
+    figureLink:      "查看图片",
     talkPhotoLink:   "照片",
     talkAbstractLink: "摘要",
+
+    contactEmail:    "邮箱",
+    contactProfiles: "个人主页",
 
     workExperience: "工作经历",
     education:      "教育经历",

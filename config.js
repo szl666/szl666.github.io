@@ -12,12 +12,12 @@ const USER_CONFIG = {
 
   bio: `I work at the frontier where <strong class="highlight">artificial intelligence</strong> meets <strong class="highlight">materials science</strong>. A central challenge in this field is venturing beyond known structures to create entirely new ones with exceptional properties. To address this, I develop new generative models for the inverse design of novel and stable materials structures, optimization frameworks that steer generative models to explore vast property space toward desired targets, multi-agent systems that simulate working catalysts and assess whether predicted structures can be synthesized, and interpretable machine learning methods that reveal the mechanistic origins of material performance.`,
 
-  bioExtra: `These efforts have resulted in 23 publications with an h-index of <strong id="h_index_intro" class="highlight">13</strong> and total <strong id="total_citations_bio" class="highlight">citations</strong>. Among them, 10 are first-authored — including <strong class="highlight">3 in Nature Communications</strong>, <strong class="highlight">1 in Materials Horizons</strong>, <strong class="highlight">1 in Advanced Functional Materials</strong>, and <strong class="highlight">1 in The Journal of Physical Chemistry Letters</strong> — together with four first-authored preprints currently under review.`,
+  bioExtra: `These efforts have resulted in 24 publications with an h-index of <strong id="h_index_intro" class="highlight">14</strong> and total <strong id="total_citations_bio" class="highlight">citations</strong>. Among them, 11 are first-authored — including <strong class="highlight">3 in Nature Communications</strong>, <strong class="highlight">1 in Science Bulletin</strong>, <strong class="highlight">1 in Materials Horizons</strong>, <strong class="highlight">1 in Advanced Functional Materials</strong>, and <strong class="highlight">1 in The Journal of Physical Chemistry Letters</strong> — together with four first-authored preprints.`,
 
-  bioExtra2: `This research has produced a suite of interconnected frameworks: <strong><a href="https://arxiv.org/abs/2606.05050">CatDT</a></strong> builds a self-evolving, condition-aware digital twin of a working catalyst from a bulk crystal and a single sentence; <strong><a href="https://arxiv.org/abs/2507.19307">SCGEN</a></strong> generates crystal structures with inherent stability, novelty, and precise controllability; <strong><a href="https://www.nature.com/articles/s41467-024-55613-z">MAGECS</a></strong> guides generative models to efficiently explore the global chemical space toward target properties; <strong><a href="https://www.nature.com/articles/s41467-025-61778-y">CSLLM</a></strong> predicts the synthesizability of arbitrary crystal structures and recommends synthetic routes; <strong><a href="https://arxiv.org/abs/2503.06512">FormulaAgent</a></strong> distills interpretable scientific formulas from data and domain knowledge; and <strong><a href="https://arxiv.org/abs/2609.01209">PRIS</a></strong> gives eight one-line, mechanism-labelled plausibility laws that say why a proposed crystal is implausible before any expensive calculation. Together, they close the loop from structure generation through property optimization, synthesizability assessment, and catalytic simulation to mechanistic understanding, offering a step toward more efficient computational materials discovery.`,
+  bioExtra2: `This research has produced a suite of interconnected frameworks: <strong><a href="https://arxiv.org/abs/2610.32678">MateriaViva</a></strong> merges 55 databases into 14.6 million distinct crystals, each with 140 predicted properties, as a reference for measuring what forward screening has left unexplored and how new inverse-designed structures really are; <strong><a href="https://arxiv.org/abs/2507.19307">SCGEN</a></strong> generates crystal structures with inherent stability, novelty, and precise controllability; <strong><a href="https://www.nature.com/articles/s41467-024-55613-z">MAGECS</a></strong> guides generative models to efficiently explore the global chemical space toward target properties; <strong><a href="https://arxiv.org/abs/2609.01209">PRIS</a></strong> gives eight one-line, mechanism-labelled plausibility laws that say why a proposed crystal is implausible before any expensive calculation; <strong><a href="https://www.nature.com/articles/s41467-025-61778-y">CSLLM</a></strong> predicts the synthesizability of arbitrary crystal structures and recommends synthetic routes; <strong><a href="https://arxiv.org/abs/2606.05050">CatDT</a></strong> builds a self-evolving, condition-aware digital twin of a working catalyst from a bulk crystal and a single sentence; and <strong><a href="https://arxiv.org/abs/2503.06512">FormulaAgent</a></strong> distills interpretable scientific formulas from data and domain knowledge. Together, they close the loop from a unified record of known crystals through structure generation, property optimization, plausibility and synthesizability assessment, and catalytic simulation to mechanistic understanding, offering a step toward more efficient computational materials discovery.`,
 
   stats: [
-    { value: "23",  label: "Publications", id: "stat-pubs" },
+    { value: "24",  label: "Publications", id: "stat-pubs" },
     { value: "---", label: "Citations",    id: "stat-citations" },
     { value: "---", label: "h-index",      id: "stat-hindex" },
   ],
@@ -41,7 +41,23 @@ const USER_CONFIG = {
   ],
 
   // ── Honors and Awards ────────────────────────────────────────────────────
+  // `detail` and `url` are optional; newest first.
   honors: [
+    {
+      date: "2026",
+      title: "Outstanding Doctoral Award in Theoretical Chemistry, Chinese Chemical Society",
+    },
+    {
+      date: "2026.10",
+      title: "First Place in the Materials Science Track, 2026 Scientific Discovery Agent Challenge",
+      detail: "Coupling-reaction condition optimization task; organized by Shanghai Artificial Intelligence Laboratory and Biren Technology",
+      url: "https://ai4scompetition.intern-ai.org.cn/detail/material_science?tab=final",
+    },
+    {
+      date: "2026.04",
+      title: "<em>Computational Materials Science</em> Best Oral Presentation Award",
+      detail: "Symposium 1 “AI for Intelligent Materials Design”, the 1st China “AI + Advanced Materials” Conference; awarded by the Elsevier journal",
+    },
     {
       date: "2020.01",
       title: 'Top Prize in "HUAWEI Cup" The 16th Chinese Post-Graduate Mathematical Contest in Modeling',
@@ -52,18 +68,23 @@ const USER_CONFIG = {
   // ── Talks ────────────────────────────────────────────────────────────────
   talks: [
     {
-      date:     "2024.06",
-      title:    "Oral Presentation at the 34th Academic Meeting of the Chinese Chemical Society",
-      location: "Guangzhou, China",
-      photo:    "images/f9be59b9d29bae9d60bbb2e4a898867b.jpg",
-      abstract: "https://www.chemsoc.org.cn/meeting/34th/home/viewpaper.php?id=102458",
+      date:     "2026.11",
+      title:    "Invited Talk at the 10th International Forum on Materials Genome Engineering (ForMGE)",
+      location: "Jinan, China",
+      topic:    "Autonomous inverse materials design and theory discovery",
     },
     {
-      date:     "2025.03",
-      title:    "Oral Presentation at the American Chemical Society Spring 2025 Meeting",
-      location: "San Diego, USA",
-      photo:    "images/7b46b29e4ff6e14fd8ecad309b504d2a.jpg",
-      abstract: "https://acs.digitellinc.com/live/34/session/551145",
+      date:     "2026.10",
+      title:    "Invited Talk at the 4th International Conference on New Materials for Environment and Energy (NMEE2026)",
+      location: "Wuhan, China",
+      topic:    "Autonomous inverse materials design and theory discovery",
+    },
+    {
+      date:     "2026.07",
+      title:    "Invited Talk at the Chinese Materials Conference 2026",
+      location: "Wuhan, China",
+      topic:    "CatDT: Autonomous heterogeneous catalyst discovery with a self-evolving multi-agent digital twin",
+      photo:    "images/cmc-2026.jpg",
     },
     {
       date:     "2026.04",
@@ -73,11 +94,18 @@ const USER_CONFIG = {
       photo:    "images/ai-new-materials-2026.jpg",
     },
     {
-      date:     "2026.07",
-      title:    "Invited Talk at the Chinese Materials Conference 2026",
-      location: "Wuhan, China",
-      topic:    "CatDT: Autonomous heterogeneous catalyst discovery with a self-evolving multi-agent digital twin",
-      photo:    "images/cmc-2026.jpg",
+      date:     "2025.03",
+      title:    "Oral Presentation at the American Chemical Society Spring 2025 Meeting",
+      location: "San Diego, USA",
+      photo:    "images/7b46b29e4ff6e14fd8ecad309b504d2a.jpg",
+      abstract: "https://acs.digitellinc.com/live/34/session/551145",
+    },
+    {
+      date:     "2024.06",
+      title:    "Oral Presentation at the 34th Academic Meeting of the Chinese Chemical Society",
+      location: "Guangzhou, China",
+      photo:    "images/f9be59b9d29bae9d60bbb2e4a898867b.jpg",
+      abstract: "https://www.chemsoc.org.cn/meeting/34th/home/viewpaper.php?id=102458",
     },
   ],
 
@@ -101,6 +129,14 @@ const USER_CONFIG = {
   // ── Key Research Contributions ───────────────────────────────────────────
   keyResearch: [
     {
+      badge:   "arXiv: 2610.32678",
+      image:   "images/materiaviva.png",
+      title:   "Probing the limits of materials design via a comprehensive crystal database of 14.6 million structures with 140 properties",
+      url:     "https://arxiv.org/abs/2610.32678",
+      authors: "<strong>Zhilong Song</strong>, Zijun Pang, Lixue Cheng",
+      abstract: "Forward screening and inverse design drive materials discovery, yet their limits remain unquantified because records of known crystal structures and properties are fragmented across databases. Consequently, forward screening leaves known crystals underexplored for new functions, whereas generative and autonomous discovery has repeatedly reported known phases or close variants as new materials. Here we match structures across 55 databases to assemble MateriaViva, a unified database of 14.6 million distinct crystals and over one billion property values. To provide the missing properties of every structure, a task we term property completion, we develop an equivariant Crystal Graph Transformer Network with state-of-the-art accuracy on nine benchmark tasks and apply 140 property-prediction models across the database. These predictions reveal the underestimated potential of forward screening, identifying tens of thousands of high-performance candidates among previously synthesized or computationally studied materials that lack recorded target-property values. Conversely, comparison with MateriaViva shows that the novelty of inverse design has been overestimated, as 55–100% of inverse-designed structures are not new. Under equal density functional theory verification budgets for bulk-modulus design, inverse design yields a higher fraction of qualifying candidates, whereas forward screening reaches the higher bulk modulus. MateriaViva thus provides a comprehensive reference for probing the limits of both paradigms, revealing unrecognized performance in known crystals and directing inverse design beyond reported structures.",
+    },
+    {
       badge:   "arXiv: 2609.01209 · Nat. Comput. Sci. (under review)",
       image:   "images/pris.png",
       title:   "Autonomous discovery of new structure-plausibility laws for explainable and rapid crystal diagnosis and screening",
@@ -117,7 +153,7 @@ const USER_CONFIG = {
       abstract: "Theoretical catalysis promises rapid catalyst discovery, yet machine-learning predictions often deviate from experiment and stay confined to narrow material families for lack of a faithful, condition-aware simulator. We present CatDT (Catalysis Digital Twin), a self-evolving multi-agent system that builds an autonomous digital twin of a working catalyst. From a bulk crystal and a natural-language reaction description, eight agents and 27 tools predict facets, reconstruct surfaces, rank pathways, locate transition states, and compute kinetics in 5–30 min on one GPU. Two innovations are decisive. UniMech builds and prunes the reaction network for any reaction on any surface, finding dominant pathways at over 10³× lower cost than exhaustive enumeration. A memory-augmented reinforcement loop then automates barrier calculation, learning from each NEB success and failure to lift its success rate from 41% to 84% across 600 surfaces. Across seven benchmarks every prediction lies within 0.5–2 times experiment over four orders of magnitude. Deployed as a design engine, CatDT proposes non-precious propane-dehydrogenation catalysts that rival the platinum benchmark, including a Ni@ZrO₂ overlayer at a simulated propylene turnover frequency of 1.63 s⁻¹ and ~100% selectivity. CatDT thus demonstrates that scientific reliability comes not from raw model capability but from the engineered harness around it: deterministic tools, persistent memory, and verified self-improvement.",
     },
     {
-      badge:   "Nat. Commun. 6, 1, 6530 (2025)",
+      badge:   "Nat. Commun. 16, 1, 6530 (2025)",
       image:   "images/csllm.png",
       title:   "Accurate prediction of synthesizability and precursors of 3D crystal structures via large language models",
       url:     "https://www.nature.com/articles/s41467-025-61778-y",
@@ -125,7 +161,7 @@ const USER_CONFIG = {
       abstract: "Accessing the synthesizability of crystal structures is crucial for transforming theoretical materials into real-world applications. Nevertheless, there is a significant gap between actual synthesizability and thermodynamic or kinetic stability commonly used to screen synthesizable structures. Herein, we develop the Crystal Synthesis Large Language Models (CSLLM) framework, which utilizes three specialized LLMs to predict the synthesizability of arbitrary 3D crystal structures, possible synthetic methods, and suitable precursors, respectively. We construct a comprehensive dataset including synthesizable/non-synthesizable crystal structures and develop an efficient text representation for crystal structures to fine-tune LLMs. Our Synthesizability LLM achieves state-of-the-art accuracy (98.6%), significantly outperforming traditional synthesizability screening based on thermodynamic and kinetic stability. Its outstanding generalization ability is further demonstrated in experimental structures with complexity considerably exceeding that of the training data. Furthermore, both the Method and Precursor LLMs exceed 90% accuracy in classifying possible synthetic methods and identifying solid-state synthetic precursors for common binary and ternary compounds, respectively. Leveraging CSLLM, tens of thousands of synthesizable theoretical structures are successfully identified, with their 23 key properties predicted using accurate graph neural network models.",
     },
     {
-      badge:   "Nat. Commun. 6, 1, 1053 (2025)",
+      badge:   "Nat. Commun. 16, 1, 1053 (2025)",
       image:   "images/bsa.png",
       title:   "Inverse design of promising electrocatalysts for CO\u2082 reduction via generative models and bird swarm algorithm",
       url:     "https://www.nature.com/articles/s41467-024-55613-z",
@@ -141,7 +177,7 @@ const USER_CONFIG = {
       abstract: "Generative inverse design is reshaping the discovery of functional crystalline materials. Yet current generative models face challenges in simultaneously achieving stability, novelty, and precise controllability in a single trained model. We address these challenges with a key physical insight: the diversity of crystals is governed by their crystallographic information (CI), namely composition, space group and lattice, whereas only a few stable atomic configurations remain once the CI is fixed. Built on this insight, we introduce SCGEN (stable and controllable crystal structure generation), a physics-grounded generative model with two components. A variational autoencoder samples diverse, physically plausible CI, and a symmetry- and Wyckoff-position-constrained optimizer locates stable atomic positions via universal machine-learning potentials. Benchmarked on roughly two million structures, SCGEN reaches state-of-the-art stability while preserving comparable novelty, and it satisfies any specified composition, space group, lattice or joint constraint with 100% success and no task-specific retraining. Applied to photocatalytic water splitting, property-guided optimization with SCGEN generates 200,000 candidate structures and identifies the top 22 stable, active and synthesizable photocatalysts. By decoupling CI generation from coordinate optimization, SCGEN establishes a physics-grounded inverse-design paradigm that yields synthesis-ready crystals on demand, rather than structures requiring post hoc repair, relaxation, or retraining.",
     },
     {
-      badge:   "arXiv: 2503.06512 · Sci. Bull. (under revision)",
+      badge:   "Sci. Bull. (accepted) · arXiv: 2503.06512",
       image:   "images/formulaagent.png",
       title:   "FormulaAgent: A Model-Agnostic Self-Optimizing Agent for Autonomous Scientific Formula Discovery",
       url:     "https://arxiv.org/abs/2503.06512",
@@ -215,24 +251,25 @@ const USER_CONFIG = {
       },
       {
         num: 5, year: 2026,
+        text: '<strong>Z. Song</strong>, Q. Zhou, C. Ren, et al. "FormulaAgent: A Model-Agnostic Self-Optimizing Agent for Autonomous Scientific Formula Discovery."',
+        venue: "Science Bulletin",
+        venueDetail: "2026, accepted",
+        url: "https://arxiv.org/abs/2503.06512",
+        note: "arXiv:2503.06512",
+      },
+      {
+        num: 6, year: 2026,
         text: '<strong>Z. Song</strong>, Z. Zhang, L. Cheng. "Autonomous heterogeneous catalyst discovery with a self-evolving multi-agent digital twin."',
         venue: "arXiv:2606.05050",
         venueDetail: "2026 (Under review at Nat. Commun.)",
         url: "https://arxiv.org/abs/2606.05050",
       },
       {
-        num: 6, year: 2025,
+        num: 7, year: 2025,
         text: '<strong>Z. Song</strong>, Q. Zhou, C. Ling, et al. "Physics-grounded generative design of inherently stable, novel and controllable crystal structures."',
         venue: "arXiv:2507.19307",
         venueDetail: "2025 (Under review at J. Am. Chem. Soc.)",
         url: "https://arxiv.org/abs/2507.19307",
-      },
-      {
-        num: 7, year: 2025,
-        text: '<strong>Z. Song</strong>, Q. Zhou, C. Ren, et al. "FormulaAgent: A Model-Agnostic Self-Optimizing Agent for Autonomous Scientific Formula Discovery."',
-        venue: "arXiv:2503.06512",
-        venueDetail: "2025 (Under revision at Sci. Bull.)",
-        url: "https://arxiv.org/abs/2503.06512",
       },
       {
         num: 8, year: 2026,
@@ -243,13 +280,20 @@ const USER_CONFIG = {
       },
       {
         num: 9, year: 2026,
+        text: '<strong>Z. Song</strong>, Z. Pang, L. Cheng. "Probing the limits of materials design via a comprehensive crystal database of 14.6 million structures with 140 properties."',
+        venue: "arXiv:2610.32678",
+        venueDetail: "2026",
+        url: "https://arxiv.org/abs/2610.32678",
+      },
+      {
+        num: 10, year: 2026,
         text: '<strong>Z. Song</strong>, S. Lu, Q. Zhou, et al. "T2MAT (text-to-materials): A universal agent for generating material structures with goal properties from a single sentence."',
         venue: "Acta Physico-Chimica Sinica",
         venueDetail: "2026, 42(5): 100213",
         url: "https://www.sciencedirect.com/science/article/pii/S1000681825001699",
       },
       {
-        num: 10, year: 2020,
+        num: 11, year: 2020,
         text: '<strong>Z. Song</strong>, X. Chen, F. Meng, et al. "Machine learning in materials design: Algorithm and application."',
         venue: "Chinese Physics B",
         venueDetail: "2020, 29(11): 116103",
@@ -258,7 +302,7 @@ const USER_CONFIG = {
     ],
     coFirstAuthor: [
       {
-        num: 11, year: 2020,
+        num: 12, year: 2020,
         text: 'B. Weng<sup>#</sup>, <strong>Z. Song<sup>#</sup></strong>, R. Zhu, et al. "Simple descriptor derived from symbolic regression accelerating the discovery of new perovskite catalysts."',
         venue: "Nature Communications",
         venueDetail: "2020, 11(1): 3513",
@@ -266,7 +310,7 @@ const USER_CONFIG = {
         note: "Equal contribution",
       },
       {
-        num: 12, year: 2024,
+        num: 13, year: 2024,
         text: 'M. Wu<sup>#</sup>, <strong>Z. Song<sup>#</sup></strong>, Y. Cui, et al. "Machine learning-assisted design of nitrogen-rich covalent triazine frameworks photocatalysts."',
         venue: "Advanced Functional Materials",
         venueDetail: "2024: 2413453",
@@ -276,70 +320,70 @@ const USER_CONFIG = {
     ],
     coAuthor: [
       {
-        num: 13, year: 2026,
+        num: 14, year: 2026,
         text: 'X. Chen, <strong>Z. Song</strong>, S. Lu, et al. "Continuous discovery of novel 2D materials via dual active learning-driven generative models."',
         venue: "National Science Review",
         venueDetail: "2026: nwag101",
         url: "https://academic.oup.com/nsr/advance-article-abstract/doi/10.1093/nsr/nwag101/8475385",
       },
       {
-        num: 14, year: 2020,
+        num: 15, year: 2020,
         text: 'Y. Su, <strong>Z. Song</strong>, W. Zhu, et al. "Visible-light photocatalytic CO\u2082 reduction using metal-organic framework derived Ni(OH)\u2082 nanocages: a synergy from multiple light reflection, static charge transfer, and oxygen vacancies."',
         venue: "ACS Catalysis",
         venueDetail: "2020, 11(1): 345-354",
         url: "https://pubs.acs.org/doi/10.1021/acscatal.0c04020",
       },
       {
-        num: 15, year: 2022,
+        num: 16, year: 2022,
         text: 'Z. Sun, <strong>Z. Song</strong>, W.J. Yin. "Going beyond the d-band center to describe CO\u2082 activation on single-atom alloys."',
         venue: "Advanced Energy and Sustainability Research",
         venueDetail: "2022, 3(2): 2100152",
         url: "https://onlinelibrary.wiley.com/doi/10.1002/aesr.202100152",
       },
       {
-        num: 16, year: 2020,
+        num: 17, year: 2020,
         text: 'S. Dieb, <strong>Z. Song</strong>, W.J. Yin, et al. "Optimization of depth-graded multilayer structure for x-ray optics using machine learning."',
         venue: "Journal of Applied Physics",
         venueDetail: "2020, 128(7): 074901",
         url: "http://aip.scitation.org/doi/10.1063/5.0012351",
       },
       {
-        num: 17, year: 2025,
+        num: 18, year: 2025,
         text: 'X. Chen, <strong>Z. Song</strong>, S. Lu, et al. "AI-driven materials design: paradigm shift from small data to big data."',
         venue: "SCIENTIA SINICA Chimica",
         venueDetail: "2025, 55(6): 1648-1659",
         url: "https://doi.org/10.1360/SSC-2025-0048",
       },
       {
-        num: 18, year: 2025,
+        num: 19, year: 2025,
         text: 'W. Lin, F. Liu, <strong>Z. Song</strong>, et al. "Feature-Extended Descriptor Construction for Prediction of Consecutive Elementary Reaction Energies in Methane Oxidation."',
         venue: "Chemistry of Materials",
         venueDetail: "2025, 37(12): 4499\u20134510",
         url: "https://pubs.acs.org/doi/abs/10.1021/acs.chemmater.5c00930",
       },
       {
-        num: 19, year: 2022,
+        num: 20, year: 2022,
         text: 'S. Lu, Q. Zhou, X. Chen, <strong>Z. Song</strong>, et al. "Inverse design with deep generative models: next step in materials discovery."',
         venue: "National Science Review",
         venueDetail: "2022, 9(8): nwac111",
         url: "https://academic.oup.com/nsr/article/doi/10.1093/nsr/nwac111/6605930",
       },
       {
-        num: 20, year: 2019,
+        num: 21, year: 2019,
         text: 'H. Lin, J. Mao, M. Qin, <strong>Z. Song</strong>, et al. "Single-phase alkylammonium cesium lead iodide quasi-2D perovskites for color-tunable and spectrum-stable red LED."',
         venue: "Nanoscale",
         venueDetail: "2019, 11(36): 16907-16918",
         url: "https://xlink.rsc.org/?DOI=C9NR02706H",
       },
       {
-        num: 21, year: 2019,
+        num: 22, year: 2019,
         text: 'H.L. Zhu, H. Lin, <strong>Z. Song</strong>, et al. "Achieving high-quality Sn\u2013Pb perovskite films on complementary metal-oxide-semiconductor-compatible metal/silicon substrates for efficient imaging array."',
         venue: "ACS Nano",
         venueDetail: "2019, 13(10): 11800-11808",
         url: "https://pubs.acs.org/doi/10.1021/acsnano.9b05774",
       },
       {
-        num: 22, year: 2024,
+        num: 23, year: 2024,
         text: 'X. Gao, Y. Wu, Y. Zhang, X. Chen, <strong>Z. Song</strong>, et al. "How the spacer influences the stability of 2D perovskites?."',
         venue: "Small Methods",
         venueDetail: "2024: 2401172",
@@ -348,7 +392,7 @@ const USER_CONFIG = {
     ],
     conference: [
       {
-        num: 23, year: 2020,
+        num: 24, year: 2020,
         text: '<strong>Z. Song</strong>, X. Chen, S. Dieb, et al. "Design of thermodynamically stable perovskites using machine learning."',
         venue: "The 67th JSAP Spring Meeting 2020",
         venueDetail: "The Japan Society of Applied Physics, 2020: 3632-3632",
