@@ -211,7 +211,7 @@ const USER_CONFIG_ZH = {
       category: "编程",
       items: [
         { label: "编程语言", desc: "使用 Python、Bash/Zsh、Julia、MATLAB 与 Fortran 进行科学计算、流程自动化与科研软件开发" },
-        { label: "AI 辅助编程", desc: "深度使用 Claude Code、Codex、Cursor、OpenCode 与 OpenClaw 进行代码开发" },
+        { label: "AI 辅助编程", desc: "深度使用 Claude Code、Codex、Cursor 与 OpenCode 进行代码开发" },
       ],
     },
     {

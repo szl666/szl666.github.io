@@ -414,7 +414,7 @@ const USER_CONFIG = {
       category: "Programming",
       items: [
         { label: "Languages", desc: "Python, Bash/Zsh, Julia, MATLAB, and Fortran for scientific computing, workflow automation, and research software development" },
-        { label: "Vibe Coding", desc: "Heavy user of Claude Code, Codex, Cursor, OpenCode, and OpenClaw for code development" },
+        { label: "Vibe Coding", desc: "Heavy user of Claude Code, Codex, Cursor, and OpenCode for code development" },
       ],
     },
     {
