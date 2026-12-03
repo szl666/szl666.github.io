@@ -32,7 +32,7 @@ My interdisciplinary work has led to the development of several innovative frame
 # 📖 Education
 - *2021.09 - 2025.06*, Ph.D. in Physics, School of Physics, Southeast University, Nanjing
 - *2018.09 - 2021.06*, Master in Physics, Soochow Institute for Energy and Materials InnovationS, Soochow University, Suzhou
-- *2014.09 - 2018.06*, Bachelor in New Energy Science and Technology, Nanjing University of Science and Technology, Nanjing
+- *2014.09 - 2018.06*, Bachelor in New Energy Science and Technology, Nanjing Tech University, Nanjing
 - *2011.09 - 2014.06*, High School, Suzhou No.10 High School, Suzhou
 - *2008.09 - 2011.06*, Middle School, Suzhou Zhenhua Middle School, Suzhou
 
@@ -366,6 +366,11 @@ Throughout my undergraduate years, I enjoyed racing simulators like [Assetto Cor
 
 These days I still take a go-kart out once in a while, but everyday driving on public roads no longer excites me. Performance car or not, in the city or on the highway, pushing hard is unsafe, and after a racing simulator it feels far too slow however you drive. I have become an enthusiast of autonomous driving technology instead, especially Huawei's ADS.
 
+
+## 📱 **HarmonyOS Development**
+I also enjoy building apps for HarmonyOS. I see it as a system well suited to development in the AI era: one codebase runs on PCs, tablets, phones and foldables with no device-specific adaptation. I like porting open-source libraries into HarmonyOS apps and adding the features I want, and sometimes I build apps from scratch.
+
+One example is my HarmonyOS version of Orca. It brings together all the AI agent harnesses on my host machine and lets me call them remotely, and it can share files on the remote host from my phone straight to social platforms or through Huawei Share. With it, I no longer need to carry a laptop when I go out.
 
 ## 🎱 **Cue Sports**
 I'm an amateur billiards player with a particular fondness for snooker and Chinese eight-ball:
