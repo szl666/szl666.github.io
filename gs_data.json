@@ -1,11 +1,11 @@
 {
   "name": "Zhilong Song",
   "affiliation": "Hong Kong University of Science and Technology",
-  "citedby": 1306,
+  "citedby": 1310,
   "hindex": 14,
   "i10index": 15,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2026-12-04 16:34:34.482667",
+  "updated": "2026-12-05 16:44:22.141067",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
@@ -36,7 +36,7 @@
         "title": "Accurate prediction of synthesizability and precursors of 3D crystal structures via large language models",
         "citation": ""
       },
-      "num_citations": 90,
+      "num_citations": 91,
       "author_pub_id": "3MkXEhUAAAAJ:OcBU2YAGkTUC"
     },
     "3MkXEhUAAAAJ:M3NEmzRMIkIC": {
@@ -143,6 +143,14 @@
       "num_citations": 4,
       "author_pub_id": "3MkXEhUAAAAJ:NyGDZy8z5eUC"
     },
+    "3MkXEhUAAAAJ:PaBasH6fAo0C": {
+      "bib": {
+        "title": "Autonomous heterogeneous catalyst discovery with a self-evolving multi-agent digital twin",
+        "citation": ""
+      },
+      "num_citations": 2,
+      "author_pub_id": "3MkXEhUAAAAJ:PaBasH6fAo0C"
+    },
     "3MkXEhUAAAAJ:F1b5ZUV5XREC": {
       "bib": {
         "title": "AI-driven materials design: paradigm shift from small data to big data",
@@ -151,13 +159,21 @@
       "num_citations": 2,
       "author_pub_id": "3MkXEhUAAAAJ:F1b5ZUV5XREC"
     },
-    "3MkXEhUAAAAJ:PaBasH6fAo0C": {
+    "3MkXEhUAAAAJ:jU7OWUQzBzMC": {
       "bib": {
-        "title": "Autonomous heterogeneous catalyst discovery with a self-evolving multi-agent digital twin",
+        "title": "Probing the limits of materials design via a comprehensive crystal database of 14.6 million structures with 140 properties",
         "citation": ""
       },
       "num_citations": 1,
-      "author_pub_id": "3MkXEhUAAAAJ:PaBasH6fAo0C"
+      "author_pub_id": "3MkXEhUAAAAJ:jU7OWUQzBzMC"
+    },
+    "3MkXEhUAAAAJ:CB2v5VPnA5kC": {
+      "bib": {
+        "title": "Autonomous discovery of new structure-plausibility laws for explainable and rapid crystal diagnosis and screening",
+        "citation": ""
+      },
+      "num_citations": 1,
+      "author_pub_id": "3MkXEhUAAAAJ:CB2v5VPnA5kC"
     },
     "3MkXEhUAAAAJ:IUKN3-7HHlwC": {
       "bib": {
@@ -174,22 +190,6 @@
       },
       "num_citations": null,
       "author_pub_id": "3MkXEhUAAAAJ:prdVHNxh-e8C"
-    },
-    "3MkXEhUAAAAJ:jU7OWUQzBzMC": {
-      "bib": {
-        "title": "Probing the limits of materials design via a comprehensive crystal database of 14.6 million structures with 140 properties",
-        "citation": ""
-      },
-      "num_citations": null,
-      "author_pub_id": "3MkXEhUAAAAJ:jU7OWUQzBzMC"
-    },
-    "3MkXEhUAAAAJ:CB2v5VPnA5kC": {
-      "bib": {
-        "title": "Autonomous discovery of new structure-plausibility laws for explainable and rapid crystal diagnosis and screening",
-        "citation": ""
-      },
-      "num_citations": null,
-      "author_pub_id": "3MkXEhUAAAAJ:CB2v5VPnA5kC"
     },
     "3MkXEhUAAAAJ:F9fV5C73w3QC": {
       "bib": {
