@@ -1,11 +1,11 @@
 {
   "name": "Zhilong Song",
   "affiliation": "Hong Kong University of Science and Technology",
-  "citedby": 1310,
+  "citedby": 1312,
   "hindex": 14,
   "i10index": 15,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2026-12-06 16:44:40.576480",
+  "updated": "2026-12-07 21:16:11.792266",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
@@ -28,7 +28,7 @@
         "title": "Inverse design of promising electrocatalysts for CO2 reduction via generative models and bird swarm algorithm",
         "citation": ""
       },
-      "num_citations": 108,
+      "num_citations": 109,
       "author_pub_id": "3MkXEhUAAAAJ:86PQX7AUzd4C"
     },
     "3MkXEhUAAAAJ:OcBU2YAGkTUC": {
@@ -100,7 +100,7 @@
         "title": "LLM-Feynman: leveraging large language models for universal scientific formula and theory discovery",
         "citation": ""
       },
-      "num_citations": 17,
+      "num_citations": 18,
       "author_pub_id": "3MkXEhUAAAAJ:8d8msizDQcsC"
     },
     "3MkXEhUAAAAJ:TFP_iSt0sucC": {
@@ -182,6 +182,14 @@
       },
       "num_citations": 1,
       "author_pub_id": "3MkXEhUAAAAJ:IUKN3-7HHlwC"
+    },
+    "3MkXEhUAAAAJ:-7ulzOJl1JYC": {
+      "bib": {
+        "title": "Fast Reaction Energetics and Pathway Ranking at Coupled-Cluster Accuracy",
+        "citation": ""
+      },
+      "num_citations": null,
+      "author_pub_id": "3MkXEhUAAAAJ:-7ulzOJl1JYC"
     },
     "3MkXEhUAAAAJ:prdVHNxh-e8C": {
       "bib": {
