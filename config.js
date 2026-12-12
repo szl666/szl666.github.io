@@ -46,6 +46,7 @@ const USER_CONFIG = {
     {
       date: "2026",
       title: "Outstanding Doctoral Award in Theoretical Chemistry, Chinese Chemical Society",
+      detail: "Awarded once a year to no more than three recipients",
     },
     {
       date: "2026.10",

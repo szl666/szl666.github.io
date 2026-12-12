@@ -26,6 +26,7 @@ const USER_CONFIG_ZH = {
     {
       date: "2026",
       title: "中国化学会理论化学优秀博士奖",
+      detail: "每年评选一次，每次获奖者不超过 3 人",
     },
     {
       date: "2026.10",
