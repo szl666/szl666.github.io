@@ -12,12 +12,12 @@ const USER_CONFIG = {
 
   bio: `I work at the frontier where <strong class="highlight">artificial intelligence</strong> meets <strong class="highlight">materials science</strong>. A central challenge in this field is venturing beyond known structures to create entirely new ones with exceptional properties. To address this, I develop new generative models for the inverse design of novel and stable materials structures, optimization frameworks that steer generative models to explore vast property space toward desired targets, multi-agent systems that simulate working catalysts and assess whether predicted structures can be synthesized, and interpretable machine learning methods that reveal the mechanistic origins of material performance.`,
 
-  bioExtra: `These efforts have resulted in 26 publications with an h-index of <strong id="h_index_intro" class="highlight">14</strong> and total <strong id="total_citations_bio" class="highlight">citations</strong>. Among them, 11 are first-authored — including <strong class="highlight">3 in Nature Communications</strong>, <strong class="highlight">1 in Science Bulletin</strong>, <strong class="highlight">1 in Materials Horizons</strong>, <strong class="highlight">1 in Advanced Functional Materials</strong>, and <strong class="highlight">1 in The Journal of Physical Chemistry Letters</strong> — together with four first-authored preprints and two preprints as corresponding author.`,
+  bioExtra: `These efforts have resulted in 27 publications with an h-index of <strong id="h_index_intro" class="highlight">14</strong> and total <strong id="total_citations_bio" class="highlight">citations</strong>. Among them, 11 are first-authored — including <strong class="highlight">3 in Nature Communications</strong>, <strong class="highlight">1 in Science Bulletin</strong>, <strong class="highlight">1 in Materials Horizons</strong>, <strong class="highlight">1 in Advanced Functional Materials</strong>, and <strong class="highlight">1 in The Journal of Physical Chemistry Letters</strong> — together with four first-authored preprints and two preprints as corresponding author.`,
 
   bioExtra2: `This research has produced a suite of interconnected frameworks: <strong><a href="https://arxiv.org/abs/2610.32678">MateriaViva</a></strong> merges 55 databases into 14.6 million distinct crystals, each with 140 predicted properties, as a reference for measuring what forward screening has left unexplored and how new inverse-designed structures really are; <strong><a href="https://arxiv.org/abs/2507.19307">SCGEN</a></strong> generates crystal structures with inherent stability, novelty, and precise controllability; <strong><a href="https://www.nature.com/articles/s41467-024-55613-z">MAGECS</a></strong> guides generative models to efficiently explore the global chemical space toward target properties; <strong><a href="https://arxiv.org/abs/2609.01209">PRIS</a></strong> gives eight one-line, mechanism-labelled plausibility laws that say why a proposed crystal is implausible before any expensive calculation; <strong><a href="https://www.nature.com/articles/s41467-025-61778-y">CSLLM</a></strong> predicts the synthesizability of arbitrary crystal structures and recommends synthetic routes; <strong><a href="https://arxiv.org/abs/2606.05050">CatDT</a></strong> builds a self-evolving, condition-aware digital twin of a working catalyst from a bulk crystal and a single sentence; and <strong><a href="https://arxiv.org/abs/2503.06512">FormulaAgent</a></strong> distills interpretable scientific formulas from data and domain knowledge. Together, they close the loop from a unified record of known crystals through structure generation, property optimization, plausibility and synthesizability assessment, and catalytic simulation to mechanistic understanding, offering a step toward more efficient computational materials discovery.`,
 
   stats: [
-    { value: "26",  label: "Publications", id: "stat-pubs" },
+    { value: "27",  label: "Publications", id: "stat-pubs" },
     { value: "---", label: "Citations",    id: "stat-citations" },
     { value: "---", label: "h-index",      id: "stat-hindex" },
   ],
@@ -408,10 +408,17 @@ const USER_CONFIG = {
         venueDetail: "2024: 2401172",
         url: "https://onlinelibrary.wiley.com/doi/10.1002/smtd.202401172",
       },
+      {
+        num: 26, year: 2026,
+        text: 'R. Guo, C.F. Wang, M. Ju, Y. Wu, P. Liu, Q. Zhou, S. Lu, <strong>Z. Song</strong>, et al. "Accelerating the discovery of synthesizable 2D hybrid double perovskites through human\u2013LLM collaborative descriptor engineering."',
+        venue: "ACS Nano",
+        venueDetail: "2026, 20(46): 32280-32290",
+        url: "https://pubs.acs.org/doi/10.1021/acsnano.6c17755",
+      },
     ],
     conference: [
       {
-        num: 26, year: 2020,
+        num: 27, year: 2020,
         text: '<strong>Z. Song</strong>, X. Chen, S. Dieb, et al. "Design of thermodynamically stable perovskites using machine learning."',
         venue: "The 67th JSAP Spring Meeting 2020",
         venueDetail: "The Japan Society of Applied Physics, 2020: 3632-3632",
