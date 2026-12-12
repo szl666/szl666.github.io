@@ -255,14 +255,19 @@ function populateHeroBio(cfg) {
     el.innerHTML = bioHtml;
 }
 
+// The publication groups, in the order they are listed on the page.
+const PUB_GROUPS = ['firstAuthor', 'correspondingAuthor', 'coFirstAuthor', 'coAuthor', 'conference'];
+
+function countPublications(pubs) {
+    return PUB_GROUPS.reduce((n, key) => n + (pubs?.[key]?.length || 0), 0);
+}
+
 function populateHeroStats(cfg) {
     const el = document.getElementById('hero-stats');
     if (!el || !cfg.stats) return;
     // Keep the publication count in step with the list itself rather than a
     // hand-maintained number; citations and h-index arrive from Google Scholar.
-    const p = cfg.publications || {};
-    const pubCount = (p.firstAuthor?.length || 0) + (p.coFirstAuthor?.length || 0) +
-                     (p.coAuthor?.length || 0) + (p.conference?.length || 0);
+    const pubCount = countPublications(cfg.publications);
     el.innerHTML = cfg.stats.map(s => `
         <div class="stat">
             <dt class="stat-label">${s.label}</dt>
@@ -299,8 +304,7 @@ function populatePublications(cfg) {
     if (!container || !cfg.publications) return;
 
     const pubs = cfg.publications;
-    const totalCount = (pubs.firstAuthor?.length || 0) + (pubs.coFirstAuthor?.length || 0) +
-                       (pubs.coAuthor?.length || 0) + (pubs.conference?.length || 0);
+    const totalCount = countPublications(pubs);
 
     if (summary) {
         summary.innerHTML = `
@@ -335,6 +339,7 @@ function populatePublications(cfg) {
 
     container.innerHTML =
         renderGroup(t('groupFirstAuthor'), pubs.firstAuthor, t('firstAuthorCount')(firstAuthor.length - preprints, preprints)) +
+        renderGroup(t('groupCorrespondingAuthor'), pubs.correspondingAuthor, pubs.correspondingAuthor?.length || 0) +
         renderGroup(t('groupCoFirstAuthor'), pubs.coFirstAuthor, pubs.coFirstAuthor?.length || 0) +
         renderGroup(t('groupCoAuthor'), pubs.coAuthor, pubs.coAuthor?.length || 0) +
         renderGroup(t('groupConference'), pubs.conference, pubs.conference?.length || 0);

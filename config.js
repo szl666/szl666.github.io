@@ -12,12 +12,12 @@ const USER_CONFIG = {
 
   bio: `I work at the frontier where <strong class="highlight">artificial intelligence</strong> meets <strong class="highlight">materials science</strong>. A central challenge in this field is venturing beyond known structures to create entirely new ones with exceptional properties. To address this, I develop new generative models for the inverse design of novel and stable materials structures, optimization frameworks that steer generative models to explore vast property space toward desired targets, multi-agent systems that simulate working catalysts and assess whether predicted structures can be synthesized, and interpretable machine learning methods that reveal the mechanistic origins of material performance.`,
 
-  bioExtra: `These efforts have resulted in 24 publications with an h-index of <strong id="h_index_intro" class="highlight">14</strong> and total <strong id="total_citations_bio" class="highlight">citations</strong>. Among them, 11 are first-authored — including <strong class="highlight">3 in Nature Communications</strong>, <strong class="highlight">1 in Science Bulletin</strong>, <strong class="highlight">1 in Materials Horizons</strong>, <strong class="highlight">1 in Advanced Functional Materials</strong>, and <strong class="highlight">1 in The Journal of Physical Chemistry Letters</strong> — together with four first-authored preprints.`,
+  bioExtra: `These efforts have resulted in 26 publications with an h-index of <strong id="h_index_intro" class="highlight">14</strong> and total <strong id="total_citations_bio" class="highlight">citations</strong>. Among them, 11 are first-authored — including <strong class="highlight">3 in Nature Communications</strong>, <strong class="highlight">1 in Science Bulletin</strong>, <strong class="highlight">1 in Materials Horizons</strong>, <strong class="highlight">1 in Advanced Functional Materials</strong>, and <strong class="highlight">1 in The Journal of Physical Chemistry Letters</strong> — together with four first-authored preprints and two preprints as corresponding author.`,
 
   bioExtra2: `This research has produced a suite of interconnected frameworks: <strong><a href="https://arxiv.org/abs/2610.32678">MateriaViva</a></strong> merges 55 databases into 14.6 million distinct crystals, each with 140 predicted properties, as a reference for measuring what forward screening has left unexplored and how new inverse-designed structures really are; <strong><a href="https://arxiv.org/abs/2507.19307">SCGEN</a></strong> generates crystal structures with inherent stability, novelty, and precise controllability; <strong><a href="https://www.nature.com/articles/s41467-024-55613-z">MAGECS</a></strong> guides generative models to efficiently explore the global chemical space toward target properties; <strong><a href="https://arxiv.org/abs/2609.01209">PRIS</a></strong> gives eight one-line, mechanism-labelled plausibility laws that say why a proposed crystal is implausible before any expensive calculation; <strong><a href="https://www.nature.com/articles/s41467-025-61778-y">CSLLM</a></strong> predicts the synthesizability of arbitrary crystal structures and recommends synthetic routes; <strong><a href="https://arxiv.org/abs/2606.05050">CatDT</a></strong> builds a self-evolving, condition-aware digital twin of a working catalyst from a bulk crystal and a single sentence; and <strong><a href="https://arxiv.org/abs/2503.06512">FormulaAgent</a></strong> distills interpretable scientific formulas from data and domain knowledge. Together, they close the loop from a unified record of known crystals through structure generation, property optimization, plausibility and synthesizability assessment, and catalytic simulation to mechanistic understanding, offering a step toward more efficient computational materials discovery.`,
 
   stats: [
-    { value: "24",  label: "Publications", id: "stat-pubs" },
+    { value: "26",  label: "Publications", id: "stat-pubs" },
     { value: "---", label: "Citations",    id: "stat-citations" },
     { value: "---", label: "h-index",      id: "stat-hindex" },
   ],
@@ -300,9 +300,28 @@ const USER_CONFIG = {
         url: "https://iopscience.iop.org/article/10.1088/1674-1056/abc0e3",
       },
     ],
+    // Papers on which I am a corresponding author but not the first author.
+    correspondingAuthor: [
+      {
+        num: 12, year: 2026,
+        text: 'X. Wu, X. Liu, M. Head-Gordon, L. Cheng<sup>*</sup>, <strong>Z. Song<sup>*</sup></strong>. "Fast reaction energetics and pathway ranking at coupled-cluster accuracy."',
+        venue: "arXiv:2612.05372",
+        venueDetail: "2026",
+        url: "https://arxiv.org/abs/2612.05372",
+        note: "Corresponding authors",
+      },
+      {
+        num: 13, year: 2026,
+        text: 'H. Ting, <strong>Z. Song<sup>*</sup></strong>, L. Cheng<sup>*</sup>. "Semantic decision models fused with crystal graphs for materials property prediction."',
+        venue: "arXiv:2612.11173",
+        venueDetail: "2026",
+        url: "https://arxiv.org/abs/2612.11173",
+        note: "Corresponding authors",
+      },
+    ],
     coFirstAuthor: [
       {
-        num: 12, year: 2020,
+        num: 14, year: 2020,
         text: 'B. Weng<sup>#</sup>, <strong>Z. Song<sup>#</sup></strong>, R. Zhu, et al. "Simple descriptor derived from symbolic regression accelerating the discovery of new perovskite catalysts."',
         venue: "Nature Communications",
         venueDetail: "2020, 11(1): 3513",
@@ -310,7 +329,7 @@ const USER_CONFIG = {
         note: "Equal contribution",
       },
       {
-        num: 13, year: 2024,
+        num: 15, year: 2024,
         text: 'M. Wu<sup>#</sup>, <strong>Z. Song<sup>#</sup></strong>, Y. Cui, et al. "Machine learning-assisted design of nitrogen-rich covalent triazine frameworks photocatalysts."',
         venue: "Advanced Functional Materials",
         venueDetail: "2024: 2413453",
@@ -320,70 +339,70 @@ const USER_CONFIG = {
     ],
     coAuthor: [
       {
-        num: 14, year: 2026,
+        num: 16, year: 2026,
         text: 'X. Chen, <strong>Z. Song</strong>, S. Lu, et al. "Continuous discovery of novel 2D materials via dual active learning-driven generative models."',
         venue: "National Science Review",
         venueDetail: "2026: nwag101",
         url: "https://academic.oup.com/nsr/advance-article-abstract/doi/10.1093/nsr/nwag101/8475385",
       },
       {
-        num: 15, year: 2020,
+        num: 17, year: 2020,
         text: 'Y. Su, <strong>Z. Song</strong>, W. Zhu, et al. "Visible-light photocatalytic CO\u2082 reduction using metal-organic framework derived Ni(OH)\u2082 nanocages: a synergy from multiple light reflection, static charge transfer, and oxygen vacancies."',
         venue: "ACS Catalysis",
         venueDetail: "2020, 11(1): 345-354",
         url: "https://pubs.acs.org/doi/10.1021/acscatal.0c04020",
       },
       {
-        num: 16, year: 2022,
+        num: 18, year: 2022,
         text: 'Z. Sun, <strong>Z. Song</strong>, W.J. Yin. "Going beyond the d-band center to describe CO\u2082 activation on single-atom alloys."',
         venue: "Advanced Energy and Sustainability Research",
         venueDetail: "2022, 3(2): 2100152",
         url: "https://onlinelibrary.wiley.com/doi/10.1002/aesr.202100152",
       },
       {
-        num: 17, year: 2020,
+        num: 19, year: 2020,
         text: 'S. Dieb, <strong>Z. Song</strong>, W.J. Yin, et al. "Optimization of depth-graded multilayer structure for x-ray optics using machine learning."',
         venue: "Journal of Applied Physics",
         venueDetail: "2020, 128(7): 074901",
         url: "http://aip.scitation.org/doi/10.1063/5.0012351",
       },
       {
-        num: 18, year: 2025,
+        num: 20, year: 2025,
         text: 'X. Chen, <strong>Z. Song</strong>, S. Lu, et al. "AI-driven materials design: paradigm shift from small data to big data."',
         venue: "SCIENTIA SINICA Chimica",
         venueDetail: "2025, 55(6): 1648-1659",
         url: "https://doi.org/10.1360/SSC-2025-0048",
       },
       {
-        num: 19, year: 2025,
+        num: 21, year: 2025,
         text: 'W. Lin, F. Liu, <strong>Z. Song</strong>, et al. "Feature-Extended Descriptor Construction for Prediction of Consecutive Elementary Reaction Energies in Methane Oxidation."',
         venue: "Chemistry of Materials",
         venueDetail: "2025, 37(12): 4499\u20134510",
         url: "https://pubs.acs.org/doi/abs/10.1021/acs.chemmater.5c00930",
       },
       {
-        num: 20, year: 2022,
+        num: 22, year: 2022,
         text: 'S. Lu, Q. Zhou, X. Chen, <strong>Z. Song</strong>, et al. "Inverse design with deep generative models: next step in materials discovery."',
         venue: "National Science Review",
         venueDetail: "2022, 9(8): nwac111",
         url: "https://academic.oup.com/nsr/article/doi/10.1093/nsr/nwac111/6605930",
       },
       {
-        num: 21, year: 2019,
+        num: 23, year: 2019,
         text: 'H. Lin, J. Mao, M. Qin, <strong>Z. Song</strong>, et al. "Single-phase alkylammonium cesium lead iodide quasi-2D perovskites for color-tunable and spectrum-stable red LED."',
         venue: "Nanoscale",
         venueDetail: "2019, 11(36): 16907-16918",
         url: "https://xlink.rsc.org/?DOI=C9NR02706H",
       },
       {
-        num: 22, year: 2019,
+        num: 24, year: 2019,
         text: 'H.L. Zhu, H. Lin, <strong>Z. Song</strong>, et al. "Achieving high-quality Sn\u2013Pb perovskite films on complementary metal-oxide-semiconductor-compatible metal/silicon substrates for efficient imaging array."',
         venue: "ACS Nano",
         venueDetail: "2019, 13(10): 11800-11808",
         url: "https://pubs.acs.org/doi/10.1021/acsnano.9b05774",
       },
       {
-        num: 23, year: 2024,
+        num: 25, year: 2024,
         text: 'X. Gao, Y. Wu, Y. Zhang, X. Chen, <strong>Z. Song</strong>, et al. "How the spacer influences the stability of 2D perovskites?."',
         venue: "Small Methods",
         venueDetail: "2024: 2401172",
@@ -392,7 +411,7 @@ const USER_CONFIG = {
     ],
     conference: [
       {
-        num: 24, year: 2020,
+        num: 26, year: 2020,
         text: '<strong>Z. Song</strong>, X. Chen, S. Dieb, et al. "Design of thermodynamically stable perovskites using machine learning."',
         venue: "The 67th JSAP Spring Meeting 2020",
         venueDetail: "The Japan Society of Applied Physics, 2020: 3632-3632",

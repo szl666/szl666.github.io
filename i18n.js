@@ -49,6 +49,7 @@ const I18N = {
     citationsInline: (n) => `${n} citations`,
 
     groupFirstAuthor:   "First Author Papers",
+    groupCorrespondingAuthor: "Corresponding Author Papers",
     groupCoFirstAuthor: "Co-first Author Papers",
     groupCoAuthor:      "Co-author Papers",
     groupConference:    "Conference Papers",
@@ -111,6 +112,7 @@ const I18N = {
     citationsInline: (n) => `${n} 次引用`,
 
     groupFirstAuthor:   "第一作者论文",
+    groupCorrespondingAuthor: "通讯作者论文",
     groupCoFirstAuthor: "共同第一作者论文",
     groupCoAuthor:      "合作者论文",
     groupConference:    "会议论文",
