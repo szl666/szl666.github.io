@@ -5,7 +5,7 @@
   "hindex": 14,
   "i10index": 16,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2026-12-12 23:35:22.095731",
+  "updated": "2026-12-13 23:23:29.474046",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
@@ -28,7 +28,7 @@
         "title": "Inverse design of promising electrocatalysts for CO2 reduction via generative models and bird swarm algorithm",
         "citation": ""
       },
-      "num_citations": 112,
+      "num_citations": 111,
       "author_pub_id": "3MkXEhUAAAAJ:86PQX7AUzd4C"
     },
     "3MkXEhUAAAAJ:OcBU2YAGkTUC": {
@@ -36,7 +36,7 @@
         "title": "Accurate prediction of synthesizability and precursors of 3D crystal structures via large language models",
         "citation": ""
       },
-      "num_citations": 93,
+      "num_citations": 92,
       "author_pub_id": "3MkXEhUAAAAJ:OcBU2YAGkTUC"
     },
     "3MkXEhUAAAAJ:M3NEmzRMIkIC": {
@@ -52,7 +52,7 @@
         "title": "Inverse design with deep generative models: next step in materials discovery",
         "citation": ""
       },
-      "num_citations": 77,
+      "num_citations": 78,
       "author_pub_id": "3MkXEhUAAAAJ:vRqMK49ujn8C"
     },
     "3MkXEhUAAAAJ:qjMakFHDy7sC": {
@@ -92,7 +92,7 @@
         "title": "Machine learning‐assisted design of nitrogen‐rich covalent triazine frameworks photocatalysts",
         "citation": ""
       },
-      "num_citations": 21,
+      "num_citations": 22,
       "author_pub_id": "3MkXEhUAAAAJ:VaXvl8Fpj5cC"
     },
     "3MkXEhUAAAAJ:8d8msizDQcsC": {
@@ -182,6 +182,14 @@
       },
       "num_citations": 1,
       "author_pub_id": "3MkXEhUAAAAJ:IUKN3-7HHlwC"
+    },
+    "3MkXEhUAAAAJ:-jrNzM816MMC": {
+      "bib": {
+        "title": "FormulaAgent: a model-agnostic self-optimizing agent for autonomous scientific formula discovery",
+        "citation": ""
+      },
+      "num_citations": null,
+      "author_pub_id": "3MkXEhUAAAAJ:-jrNzM816MMC"
     },
     "3MkXEhUAAAAJ:HGTzPopzzJcC": {
       "bib": {
