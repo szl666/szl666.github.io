@@ -1,18 +1,18 @@
 {
   "name": "Zhilong Song",
   "affiliation": "Hong Kong University of Science and Technology",
-  "citedby": 1337,
+  "citedby": 1343,
   "hindex": 14,
   "i10index": 16,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2026-12-20 13:59:23.375204",
+  "updated": "2026-12-21 17:28:02.503512",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
         "title": "Simple descriptor derived from symbolic regression accelerating the discovery of new perovskite catalysts",
         "citation": ""
       },
-      "num_citations": 505,
+      "num_citations": 506,
       "author_pub_id": "3MkXEhUAAAAJ:blknAaTinKkC"
     },
     "3MkXEhUAAAAJ:NMxIlDl6LWMC": {
@@ -36,7 +36,7 @@
         "title": "Accurate prediction of synthesizability and precursors of 3D crystal structures via large language models",
         "citation": ""
       },
-      "num_citations": 94,
+      "num_citations": 96,
       "author_pub_id": "3MkXEhUAAAAJ:OcBU2YAGkTUC"
     },
     "3MkXEhUAAAAJ:M3NEmzRMIkIC": {
@@ -52,7 +52,7 @@
         "title": "Inverse design with deep generative models: next step in materials discovery",
         "citation": ""
       },
-      "num_citations": 79,
+      "num_citations": 80,
       "author_pub_id": "3MkXEhUAAAAJ:vRqMK49ujn8C"
     },
     "3MkXEhUAAAAJ:qjMakFHDy7sC": {
@@ -76,7 +76,7 @@
         "title": "Going Beyond the d‐Band Center to Describe CO2 Activation on Single‐Atom Alloys",
         "citation": ""
       },
-      "num_citations": 37,
+      "num_citations": 38,
       "author_pub_id": "3MkXEhUAAAAJ:RGFaLdJalmkC"
     },
     "3MkXEhUAAAAJ:d1gkVwhDpl0C": {
@@ -151,6 +151,14 @@
       "num_citations": 4,
       "author_pub_id": "3MkXEhUAAAAJ:NyGDZy8z5eUC"
     },
+    "3MkXEhUAAAAJ:IUKN3-7HHlwC": {
+      "bib": {
+        "title": "Feature-Extended Descriptor Construction for Prediction of Consecutive Elementary Reaction Energies in Methane Oxidation",
+        "citation": ""
+      },
+      "num_citations": 2,
+      "author_pub_id": "3MkXEhUAAAAJ:IUKN3-7HHlwC"
+    },
     "3MkXEhUAAAAJ:F1b5ZUV5XREC": {
       "bib": {
         "title": "AI-driven materials design: paradigm shift from small data to big data",
@@ -175,13 +183,13 @@
       "num_citations": 1,
       "author_pub_id": "3MkXEhUAAAAJ:CB2v5VPnA5kC"
     },
-    "3MkXEhUAAAAJ:IUKN3-7HHlwC": {
+    "3MkXEhUAAAAJ:pAkWuXOU-OoC": {
       "bib": {
-        "title": "Feature-Extended Descriptor Construction for Prediction of Consecutive Elementary Reaction Energies in Methane Oxidation",
+        "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
         "citation": ""
       },
-      "num_citations": 1,
-      "author_pub_id": "3MkXEhUAAAAJ:IUKN3-7HHlwC"
+      "num_citations": null,
+      "author_pub_id": "3MkXEhUAAAAJ:pAkWuXOU-OoC"
     },
     "3MkXEhUAAAAJ:HGTzPopzzJcC": {
       "bib": {
