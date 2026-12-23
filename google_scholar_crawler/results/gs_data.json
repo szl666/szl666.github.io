@@ -1,11 +1,11 @@
 {
   "name": "Zhilong Song",
   "affiliation": "Hong Kong University of Science and Technology",
-  "citedby": 1343,
+  "citedby": 1344,
   "hindex": 14,
   "i10index": 16,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2026-12-22 15:28:51.189987",
+  "updated": "2026-12-23 15:25:45.721869",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
@@ -108,7 +108,7 @@
         "title": "Optimization of depth-graded multilayer structure for x-ray optics using machine learning",
         "citation": ""
       },
-      "num_citations": 17,
+      "num_citations": 18,
       "author_pub_id": "3MkXEhUAAAAJ:TFP_iSt0sucC"
     },
     "3MkXEhUAAAAJ:eq2jaN3J8jMC": {
