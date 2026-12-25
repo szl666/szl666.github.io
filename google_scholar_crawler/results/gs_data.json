@@ -1,18 +1,18 @@
 {
   "name": "Zhilong Song",
   "affiliation": "Hong Kong University of Science and Technology",
-  "citedby": 1344,
+  "citedby": 1348,
   "hindex": 14,
   "i10index": 16,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2026-12-24 15:19:12.246420",
+  "updated": "2026-12-25 15:23:48.684207",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
         "title": "Simple descriptor derived from symbolic regression accelerating the discovery of new perovskite catalysts",
         "citation": ""
       },
-      "num_citations": 506,
+      "num_citations": 507,
       "author_pub_id": "3MkXEhUAAAAJ:blknAaTinKkC"
     },
     "3MkXEhUAAAAJ:NMxIlDl6LWMC": {
@@ -28,7 +28,7 @@
         "title": "Inverse design of promising electrocatalysts for CO2 reduction via generative models and bird swarm algorithm",
         "citation": ""
       },
-      "num_citations": 113,
+      "num_citations": 114,
       "author_pub_id": "3MkXEhUAAAAJ:86PQX7AUzd4C"
     },
     "3MkXEhUAAAAJ:OcBU2YAGkTUC": {
@@ -135,6 +135,14 @@
       "num_citations": 11,
       "author_pub_id": "3MkXEhUAAAAJ:BJbdYPG6LGMC"
     },
+    "3MkXEhUAAAAJ:NyGDZy8z5eUC": {
+      "bib": {
+        "title": "Continuous discovery of novel 2D materials via dual active learning-driven generative models",
+        "citation": ""
+      },
+      "num_citations": 5,
+      "author_pub_id": "3MkXEhUAAAAJ:NyGDZy8z5eUC"
+    },
     "3MkXEhUAAAAJ:PaBasH6fAo0C": {
       "bib": {
         "title": "Autonomous heterogeneous catalyst discovery with a self-evolving multi-agent digital twin",
@@ -142,14 +150,6 @@
       },
       "num_citations": 4,
       "author_pub_id": "3MkXEhUAAAAJ:PaBasH6fAo0C"
-    },
-    "3MkXEhUAAAAJ:NyGDZy8z5eUC": {
-      "bib": {
-        "title": "Continuous discovery of novel 2D materials via dual active learning-driven generative models",
-        "citation": ""
-      },
-      "num_citations": 4,
-      "author_pub_id": "3MkXEhUAAAAJ:NyGDZy8z5eUC"
     },
     "3MkXEhUAAAAJ:IUKN3-7HHlwC": {
       "bib": {
@@ -183,6 +183,14 @@
       "num_citations": 1,
       "author_pub_id": "3MkXEhUAAAAJ:CB2v5VPnA5kC"
     },
+    "3MkXEhUAAAAJ:F9fV5C73w3QC": {
+      "bib": {
+        "title": "Physics-grounded generative design of inherently stable, novel and controllable crystal structures",
+        "citation": ""
+      },
+      "num_citations": 1,
+      "author_pub_id": "3MkXEhUAAAAJ:F9fV5C73w3QC"
+    },
     "3MkXEhUAAAAJ:pAkWuXOU-OoC": {
       "bib": {
         "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
@@ -214,14 +222,6 @@
       },
       "num_citations": null,
       "author_pub_id": "3MkXEhUAAAAJ:prdVHNxh-e8C"
-    },
-    "3MkXEhUAAAAJ:F9fV5C73w3QC": {
-      "bib": {
-        "title": "Physics-grounded generative design of inherently stable, novel and controllable crystal structures",
-        "citation": ""
-      },
-      "num_citations": null,
-      "author_pub_id": "3MkXEhUAAAAJ:F9fV5C73w3QC"
     },
     "3MkXEhUAAAAJ:zA6iFVUQeVQC": {
       "bib": {
