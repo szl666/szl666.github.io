@@ -1,11 +1,11 @@
 {
   "name": "Zhilong Song",
   "affiliation": "Hong Kong University of Science and Technology",
-  "citedby": 1352,
+  "citedby": 1353,
   "hindex": 14,
   "i10index": 16,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2026-12-31 15:54:59.243831",
+  "updated": "2027-01-01 16:16:35.350168",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
@@ -68,7 +68,7 @@
         "title": "Distilling universal activity descriptors for perovskite catalysts from multiple data sources via multi-task symbolic regression",
         "citation": ""
       },
-      "num_citations": 43,
+      "num_citations": 44,
       "author_pub_id": "3MkXEhUAAAAJ:9vf0nzSNQJEC"
     },
     "3MkXEhUAAAAJ:RGFaLdJalmkC": {
