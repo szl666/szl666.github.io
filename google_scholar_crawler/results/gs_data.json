@@ -1,18 +1,18 @@
 {
   "name": "Zhilong Song",
   "affiliation": "Hong Kong University of Science and Technology",
-  "citedby": 1353,
+  "citedby": 1355,
   "hindex": 14,
   "i10index": 16,
   "scholar_id": "3MkXEhUAAAAJ",
-  "updated": "2027-01-01 16:16:35.350168",
+  "updated": "2027-01-02 14:59:17.113230",
   "publications": {
     "3MkXEhUAAAAJ:blknAaTinKkC": {
       "bib": {
         "title": "Simple descriptor derived from symbolic regression accelerating the discovery of new perovskite catalysts",
         "citation": ""
       },
-      "num_citations": 510,
+      "num_citations": 511,
       "author_pub_id": "3MkXEhUAAAAJ:blknAaTinKkC"
     },
     "3MkXEhUAAAAJ:NMxIlDl6LWMC": {
@@ -135,6 +135,14 @@
       "num_citations": 11,
       "author_pub_id": "3MkXEhUAAAAJ:BJbdYPG6LGMC"
     },
+    "3MkXEhUAAAAJ:PaBasH6fAo0C": {
+      "bib": {
+        "title": "Autonomous heterogeneous catalyst discovery with a self-evolving multi-agent digital twin",
+        "citation": ""
+      },
+      "num_citations": 5,
+      "author_pub_id": "3MkXEhUAAAAJ:PaBasH6fAo0C"
+    },
     "3MkXEhUAAAAJ:NyGDZy8z5eUC": {
       "bib": {
         "title": "Continuous discovery of novel 2D materials via dual active learning-driven generative models",
@@ -142,14 +150,6 @@
       },
       "num_citations": 5,
       "author_pub_id": "3MkXEhUAAAAJ:NyGDZy8z5eUC"
-    },
-    "3MkXEhUAAAAJ:PaBasH6fAo0C": {
-      "bib": {
-        "title": "Autonomous heterogeneous catalyst discovery with a self-evolving multi-agent digital twin",
-        "citation": ""
-      },
-      "num_citations": 4,
-      "author_pub_id": "3MkXEhUAAAAJ:PaBasH6fAo0C"
     },
     "3MkXEhUAAAAJ:IUKN3-7HHlwC": {
       "bib": {
